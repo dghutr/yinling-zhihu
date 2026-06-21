@@ -1,0 +1,100 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>银龄知护 - 教学视频预览</title>
+    <style>
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        body {
+            font-family: 'Microsoft YaHei', sans-serif;
+            background: #F9FAFB;
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            padding: 40px 20px;
+        }
+        .header {
+            text-align: center;
+            margin-bottom: 40px;
+        }
+        .header h1 {
+            font-size: 32px;
+            color: #1F2937;
+            margin-bottom: 8px;
+        }
+        .header p {
+            font-size: 16px;
+            color: #6B7280;
+        }
+        .video-wrapper {
+            width: 100%;
+            max-width: 960px;
+            background: #000;
+            border-radius: 16px;
+            overflow: hidden;
+            box-shadow: 0 20px 60px rgba(0,0,0,0.15);
+        }
+        video {
+            width: 100%;
+            display: block;
+        }
+        .info {
+            margin-top: 30px;
+            padding: 20px 30px;
+            background: white;
+            border-radius: 12px;
+            box-shadow: 0 2px 12px rgba(0,0,0,0.06);
+            max-width: 960px;
+            width: 100%;
+        }
+        .info h3 {
+            font-size: 20px;
+            color: #10B981;
+            margin-bottom: 12px;
+        }
+        .info ul {
+            list-style: none;
+            padding: 0;
+        }
+        .info li {
+            padding: 8px 0;
+            font-size: 15px;
+            color: #374151;
+            border-bottom: 1px solid #E5E7EB;
+        }
+        .info li:last-child { border-bottom: none; }
+        .info li::before {
+            content: "✓";
+            color: #10B981;
+            margin-right: 10px;
+            font-weight: bold;
+        }
+    </style>
+</head>
+<body>
+    <div class="header">
+        <h1>银龄知护</h1>
+        <p>让科技温暖每一位长者 - 使用教学视频</p>
+    </div>
+
+    <div class="video-wrapper">
+        <video controls preload="metadata" poster="output/scenes/scene01.png">
+            <source src="output/yinling-zhihu-tutorial.mp4" type="video/mp4">
+            您的浏览器不支持视频标签，请升级浏览器。
+        </video>
+    </div>
+
+    <div class="info">
+        <h3>视频内容</h3>
+        <ul>
+            <li>认识首页 - 绿色麦克风按钮，按住说话</li>
+            <li>四大功能按钮 - 阅读助手、报告解读、用药提醒、照护端</li>
+            <li>语音对话 - 直接问问题，助手为您解答</li>
+            <li>拍照识别 - 对准药盒拍照，自动识别文字</li>
+            <li>紧急呼叫 - 红色按钮，一键联系家人</li>
+        </ul>
+    </div>
+</body>
+</html>

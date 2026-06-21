@@ -1,0 +1,879 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=1920, height=1080">
+    <title>银龄知护 - 使用教学视频</title>
+    <style>
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+
+        :root {
+            --primary: #10B981;
+            --primary-dark: #059669;
+            --primary-light: #D1FAE5;
+            --accent: #3B82F6;
+            --accent-light: #DBEAFE;
+            --warning: #F59E0B;
+            --error: #EF4444;
+            --error-light: #FEE2E2;
+            --text: #1F2937;
+            --text-secondary: #6B7280;
+            --bg: #F9FAFB;
+            --card: #FFFFFF;
+            --border: #E5E7EB;
+        }
+
+        body {
+            font-family: 'Microsoft YaHei', 'PingFang SC', 'Noto Sans SC', sans-serif;
+            background: #000;
+            overflow: hidden;
+        }
+
+        .video-container {
+            width: 1920px;
+            height: 1080px;
+            position: relative;
+            overflow: hidden;
+            background: #000;
+        }
+
+        .scene {
+            position: absolute;
+            top: 0; left: 0;
+            width: 100%; height: 100%;
+            opacity: 0;
+            transition: opacity 0.5s ease;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .scene.active { opacity: 1; z-index: 10; }
+
+        /* ===== 片头 ===== */
+        .scene-intro {
+            background: linear-gradient(135deg, #059669, #10B981, #34D399);
+        }
+
+        .intro-content {
+            text-align: center;
+            color: white;
+        }
+
+        .logo-circle {
+            width: 140px; height: 140px;
+            border-radius: 50%;
+            background: rgba(255,255,255,0.2);
+            border: 4px solid rgba(255,255,255,0.5);
+            margin: 0 auto 30px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 72px;
+            font-weight: bold;
+        }
+
+        .intro-content h1 {
+            font-size: 56px;
+            font-weight: bold;
+            margin-bottom: 12px;
+            letter-spacing: 6px;
+        }
+
+        .intro-content .subtitle {
+            font-size: 26px;
+            font-weight: 300;
+            opacity: 0.9;
+            margin-bottom: 50px;
+        }
+
+        .intro-content .tag {
+            display: inline-block;
+            padding: 8px 28px;
+            background: rgba(255,255,255,0.15);
+            border-radius: 25px;
+            font-size: 20px;
+            opacity: 0.7;
+        }
+
+        /* ===== 通用场景布局 ===== */
+        .scene-main {
+            background: var(--bg);
+            width: 100%; height: 100%;
+            display: flex;
+            flex-direction: column;
+        }
+
+        .scene-top-bar {
+            height: 80px;
+            display: flex;
+            align-items: center;
+            padding: 0 60px;
+            gap: 20px;
+            background: var(--card);
+            border-bottom: 1px solid var(--border);
+        }
+
+        .step-badge {
+            width: 48px; height: 48px;
+            border-radius: 50%;
+            background: var(--primary);
+            color: white;
+            font-size: 22px;
+            font-weight: bold;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .step-title {
+            font-size: 28px;
+            font-weight: bold;
+            color: var(--text);
+        }
+
+        .scene-body {
+            flex: 1;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 100px;
+            padding: 40px;
+        }
+
+        .scene-body.center-only {
+            gap: 0;
+        }
+
+        /* ===== 手机模拟器 ===== */
+        .phone {
+            width: 300px; height: 560px;
+            background: #1F2937;
+            border-radius: 36px;
+            padding: 12px;
+            box-shadow: 0 25px 60px rgba(0,0,0,0.2);
+        }
+
+        .phone-screen {
+            width: 100%; height: 100%;
+            background: var(--bg);
+            border-radius: 26px;
+            overflow: hidden;
+            display: flex;
+            flex-direction: column;
+        }
+
+        .status-bar {
+            height: 32px;
+            background: var(--card);
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            padding: 0 16px;
+            font-size: 12px;
+            font-weight: 600;
+        }
+
+        .app-header {
+            padding: 12px 14px;
+            background: var(--card);
+            border-bottom: 1px solid var(--border);
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .app-icon {
+            width: 36px; height: 36px;
+            border-radius: 50%;
+            background: var(--primary);
+            color: white;
+            font-size: 18px;
+            font-weight: bold;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .app-name {
+            font-size: 17px;
+            font-weight: bold;
+        }
+
+        .app-content {
+            flex: 1;
+            padding: 12px;
+            overflow: hidden;
+        }
+
+        /* ===== 底部按钮栏 ===== */
+        .bottom-actions {
+            position: absolute;
+            bottom: 12px;
+            left: 12px; right: 12px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .voice-btn {
+            width: 56px; height: 56px;
+            border-radius: 50%;
+            background: linear-gradient(135deg, var(--primary), var(--primary-dark));
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            box-shadow: 0 4px 12px rgba(16,185,129,0.4);
+        }
+
+        .voice-btn svg { width: 28px; height: 28px; fill: white; }
+
+        .camera-btn-sm {
+            width: 44px; height: 44px;
+            border-radius: 50%;
+            background: var(--accent);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .camera-btn-sm svg { width: 22px; height: 22px; fill: white; }
+
+        .emergency-btn-sm {
+            width: 44px; height: 44px;
+            border-radius: 50%;
+            background: var(--error);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .emergency-btn-sm svg { width: 22px; height: 22px; fill: white; }
+
+        /* ===== 首页网格 ===== */
+        .home-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 10px;
+            padding: 8px;
+        }
+
+        .home-card {
+            background: var(--card);
+            border-radius: 14px;
+            padding: 16px 10px;
+            text-align: center;
+            border: 2px solid transparent;
+            transition: all 0.3s;
+        }
+
+        .home-card.highlight {
+            border-color: var(--primary);
+            background: var(--primary-light);
+            transform: scale(1.05);
+        }
+
+        .card-icon {
+            font-size: 36px;
+            margin-bottom: 8px;
+            line-height: 1;
+        }
+
+        .card-title {
+            font-size: 15px;
+            font-weight: bold;
+            color: var(--text);
+            margin-bottom: 4px;
+        }
+
+        .card-desc {
+            font-size: 11px;
+            color: var(--text-secondary);
+        }
+
+        /* ===== 对话气泡 ===== */
+        .chat-container {
+            display: flex;
+            flex-direction: column;
+            gap: 10px;
+        }
+
+        .chat-bubble {
+            max-width: 90%;
+            padding: 10px 14px;
+            border-radius: 16px;
+            font-size: 13px;
+            line-height: 1.5;
+        }
+
+        .chat-bubble.user {
+            background: var(--primary);
+            color: white;
+            align-self: flex-end;
+            border-bottom-right-radius: 4px;
+        }
+
+        .chat-bubble.bot {
+            background: var(--card);
+            border: 1px solid var(--border);
+            align-self: flex-start;
+            border-bottom-left-radius: 4px;
+        }
+
+        /* ===== 识别结果 ===== */
+        .result-card {
+            background: var(--primary-light);
+            border-radius: 12px;
+            padding: 14px;
+            margin-top: 10px;
+        }
+
+        .result-title {
+            font-size: 14px;
+            font-weight: bold;
+            color: var(--primary-dark);
+            margin-bottom: 6px;
+        }
+
+        .result-text {
+            font-size: 12px;
+            color: var(--text-secondary);
+            line-height: 1.6;
+        }
+
+        /* ===== 标注 ===== */
+        .annotation {
+            display: flex;
+            flex-direction: column;
+            align-items: flex-start;
+            gap: 12px;
+        }
+
+        .circle-highlight {
+            width: 80px; height: 80px;
+            border: 4px solid;
+            border-radius: 50%;
+            background: rgba(255,255,255,0.1);
+            animation: pulse 2s infinite;
+        }
+
+        .circle-highlight.red { border-color: var(--error); background: var(--error-light); }
+        .circle-highlight.green { border-color: var(--primary); background: var(--primary-light); }
+        .circle-highlight.blue { border-color: var(--accent); background: var(--accent-light); }
+
+        @keyframes pulse {
+            0%, 100% { transform: scale(1); }
+            50% { transform: scale(1.1); }
+        }
+
+        .label-box {
+            background: var(--card);
+            padding: 12px 20px;
+            border-radius: 12px;
+            box-shadow: 0 4px 12px rgba(0,0,0,0.1);
+            font-size: 22px;
+            font-weight: 600;
+            color: var(--text);
+        }
+
+        .label-desc {
+            font-size: 18px;
+            color: var(--text-secondary);
+        }
+
+        /* ===== 弹窗 ===== */
+        .modal {
+            position: absolute;
+            top: 50%; left: 50%;
+            transform: translate(-50%, -50%);
+            background: var(--card);
+            border-radius: 20px;
+            padding: 28px;
+            width: 280px;
+            text-align: center;
+            box-shadow: 0 20px 60px rgba(0,0,0,0.25);
+        }
+
+        .modal-icon {
+            font-size: 48px;
+            margin-bottom: 16px;
+        }
+
+        .modal-title {
+            font-size: 20px;
+            font-weight: bold;
+            color: var(--error);
+            margin-bottom: 12px;
+        }
+
+        .modal-text {
+            font-size: 15px;
+            color: var(--text-secondary);
+            line-height: 1.8;
+        }
+
+        /* ===== 字幕 ===== */
+        .subtitle-bar {
+            position: absolute;
+            bottom: 60px;
+            left: 50%;
+            transform: translateX(-50%);
+            background: rgba(0,0,0,0.75);
+            color: white;
+            padding: 14px 50px;
+            border-radius: 14px;
+            font-size: 26px;
+            font-weight: 500;
+            text-align: center;
+            max-width: 900px;
+            line-height: 1.5;
+        }
+
+        /* ===== 片尾 ===== */
+        .scene-outro {
+            background: linear-gradient(135deg, #059669, #10B981, #34D399);
+        }
+
+        .outro-content {
+            text-align: center;
+            color: white;
+        }
+
+        .outro-content .logo-circle {
+            width: 110px; height: 110px;
+            font-size: 56px;
+            margin-bottom: 24px;
+        }
+
+        .outro-content h2 {
+            font-size: 40px;
+            font-weight: bold;
+            margin-bottom: 16px;
+        }
+
+        .outro-content .contact {
+            font-size: 22px;
+            opacity: 0.8;
+            margin-bottom: 30px;
+        }
+
+        .outro-content .blessing {
+            font-size: 30px;
+            font-weight: 600;
+        }
+
+        /* ===== 进度条 ===== */
+        .progress-bar {
+            position: absolute;
+            bottom: 0; left: 0;
+            height: 4px;
+            background: var(--primary);
+            z-index: 1000;
+            transition: width 0.1s linear;
+        }
+    </style>
+</head>
+<body>
+    <div class="video-container" id="videoContainer">
+        <div class="progress-bar" id="progressBar"></div>
+
+        <!-- 场景01: 片头 -->
+        <div class="scene scene-intro" id="scene01">
+            <div class="intro-content">
+                <div class="logo-circle">护</div>
+                <h1>银龄知护</h1>
+                <div class="subtitle">让科技温暖每一位长者</div>
+                <div class="tag">使用教学视频</div>
+                <div style="margin-top: 40px; display: flex; gap: 24px; justify-content: center; opacity: 0.6;">
+                    <div style="font-size: 18px;">📖 阅读</div>
+                    <div style="font-size: 18px;">🏥 健康</div>
+                    <div style="font-size: 18px;">💊 用药</div>
+                    <div style="font-size: 18px;">❤️ 守护</div>
+                </div>
+            </div>
+        </div>
+
+        <!-- 场景02: 认识首页 -->
+        <div class="scene" id="scene02">
+            <div class="scene-main">
+                <div class="scene-top-bar">
+                    <div class="step-badge">1</div>
+                    <div class="step-title">认识首页</div>
+                </div>
+                <div class="scene-body">
+                    <div class="phone">
+                        <div class="phone-screen">
+                            <div class="status-bar"><span>9:41</span><span>5G</span></div>
+                            <div class="app-header">
+                                <div class="app-icon">护</div>
+                                <div>
+                                    <div class="app-name">银龄知护</div>
+                                    <div style="font-size:11px;color:var(--text-secondary);">在线</div>
+                                </div>
+                            </div>
+                            <div class="app-content">
+                                <div style="padding: 8px 0 12px; text-align: center; color: var(--text-secondary); font-size: 13px;">
+                                    按住麦克风，和助手说话
+                                </div>
+                                <div class="home-grid" style="padding: 0 4px;">
+                                    <div class="home-card" style="padding: 12px 8px;">
+                                        <div class="card-icon" style="font-size: 28px; margin-bottom: 4px;"></div>
+                                        <div class="card-title" style="font-size: 13px;">阅读助手</div>
+                                    </div>
+                                    <div class="home-card" style="padding: 12px 8px;">
+                                        <div class="card-icon" style="font-size: 28px; margin-bottom: 4px;">🏥</div>
+                                        <div class="card-title" style="font-size: 13px;">报告解读</div>
+                                    </div>
+                                    <div class="home-card" style="padding: 12px 8px;">
+                                        <div class="card-icon" style="font-size: 28px; margin-bottom: 4px;">💊</div>
+                                        <div class="card-title" style="font-size: 13px;">用药提醒</div>
+                                    </div>
+                                    <div class="home-card" style="padding: 12px 8px;">
+                                        <div class="card-icon" style="font-size: 28px; margin-bottom: 4px;">👨‍👩‍</div>
+                                        <div class="card-title" style="font-size: 13px;">照护端</div>
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="bottom-actions">
+                                <div></div>
+                                <div class="voice-btn">
+                                    <svg viewBox="0 0 24 24"><path d="M12 14c1.66 0 3-1.34 3-3V5c0-1.66-1.34-3-3-3S9 3.34 9 5v6c0 1.66 1.34 3 3 3z"/></svg>
+                                </div>
+                                <div class="camera-btn-sm">
+                                    <svg viewBox="0 0 24 24"><path d="M12 15.2a3.2 3.2 0 100-6.4 3.2 3.2 0 000 6.4z"/><path d="M9 2L7.17 4H4c-1.1 0-2 .9-2 2v12c0 1.1.9 2 2 2h16c1.1 0 2-.9 2-2V6c0-1.1-.9-2-2-2h-3.17L15 2H9z"/></svg>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="annotation">
+                        <div class="circle-highlight green"></div>
+                        <div>
+                            <div class="label-box">按住这里说话</div>
+                            <div class="label-desc">绿色麦克风按钮</div>
+                        </div>
+                    </div>
+                </div>
+                <div class="subtitle-bar">按住绿色麦克风，和助手说话</div>
+            </div>
+        </div>
+
+        <!-- 场景03: 四大功能按钮 -->
+        <div class="scene" id="scene03">
+            <div class="scene-main">
+                <div class="scene-top-bar">
+                    <div class="step-badge">2</div>
+                    <div class="step-title">四大功能按钮</div>
+                </div>
+                <div class="scene-body center-only">
+                    <div class="phone">
+                        <div class="phone-screen">
+                            <div class="status-bar"><span>9:41</span><span>5G</span></div>
+                            <div class="app-header">
+                                <div class="app-icon">护</div>
+                                <div class="app-name">银龄知护</div>
+                            </div>
+                            <div class="app-content">
+                                <div class="home-grid">
+                                    <div class="home-card" id="card1">
+                                        <div class="card-icon"></div>
+                                        <div class="card-title">阅读助手</div>
+                                        <div class="card-desc">拍照识别文字</div>
+                                    </div>
+                                    <div class="home-card" id="card2">
+                                        <div class="card-icon">🏥</div>
+                                        <div class="card-title">报告解读</div>
+                                        <div class="card-desc">看懂体检单</div>
+                                    </div>
+                                    <div class="home-card" id="card3">
+                                        <div class="card-icon">💊</div>
+                                        <div class="card-title">用药提醒</div>
+                                        <div class="card-desc">到点提醒吃药</div>
+                                    </div>
+                                    <div class="home-card" id="card4">
+                                        <div class="card-icon">👨‍👩‍👧</div>
+                                        <div class="card-title">照护端</div>
+                                        <div class="card-desc">家属协同跟进</div>
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="bottom-actions">
+                                <div></div>
+                                <div class="voice-btn">
+                                    <svg viewBox="0 0 24 24"><path d="M12 14c1.66 0 3-1.34 3-3V5c0-1.66-1.34-3-3-3S9 3.34 9 5v6c0 1.66 1.34 3 3 3z"/></svg>
+                                </div>
+                                <div class="camera-btn-sm">
+                                    <svg viewBox="0 0 24 24"><path d="M12 15.2a3.2 3.2 0 100-6.4 3.2 3.2 0 000 6.4z"/><path d="M9 2L7.17 4H4c-1.1 0-2 .9-2 2v12c0 1.1.9 2 2 2h16c1.1 0 2-.9 2-2V6c0-1.1-.9-2-2-2h-3.17L15 2H9z"/></svg>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <div class="subtitle-bar">四个大按钮，点一下就能用</div>
+            </div>
+        </div>
+
+        <!-- 场景04: 语音对话 -->
+        <div class="scene" id="scene04">
+            <div class="scene-main">
+                <div class="scene-top-bar">
+                    <div class="step-badge">3</div>
+                    <div class="step-title">语音对话</div>
+                </div>
+                <div class="scene-body center-only">
+                    <div class="phone">
+                        <div class="phone-screen">
+                            <div class="status-bar"><span>9:41</span><span>5G</span></div>
+                            <div class="app-header">
+                                <div class="app-icon">护</div>
+                                <div class="app-name">银龄知护</div>
+                            </div>
+                            <div class="app-content">
+                                <div class="chat-container">
+                                    <div class="chat-bubble user">今天该吃什么药？</div>
+                                    <div class="chat-bubble bot">
+                                        今天您需要服用：<br>
+                                        • 早上 8:00：降压药 1片<br>
+                                        • 晚上 20:00：降脂药 1片
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="bottom-actions">
+                                <div></div>
+                                <div class="voice-btn" style="animation:pulse 2s infinite;">
+                                    <svg viewBox="0 0 24 24"><path d="M12 14c1.66 0 3-1.34 3-3V5c0-1.66-1.34-3-3-3S9 3.34 9 5v6c0 1.66 1.34 3 3 3z"/></svg>
+                                </div>
+                                <div class="camera-btn-sm">
+                                    <svg viewBox="0 0 24 24"><path d="M12 15.2a3.2 3.2 0 100-6.4 3.2 3.2 0 000 6.4z"/><path d="M9 2L7.17 4H4c-1.1 0-2 .9-2 2v12c0 1.1.9 2 2 2h16c1.1 0 2-.9 2-2V6c0-1.1-.9-2-2-2h-3.17L15 2H9z"/></svg>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <div class="subtitle-bar">直接问："今天该吃什么药？" 说慢一点，听得更清楚</div>
+            </div>
+        </div>
+
+        <!-- 场景05: 拍照识别 -->
+        <div class="scene" id="scene05">
+            <div class="scene-main">
+                <div class="scene-top-bar">
+                    <div class="step-badge">4</div>
+                    <div class="step-title">拍照识别</div>
+                </div>
+                <div class="scene-body">
+                    <div class="phone">
+                        <div class="phone-screen">
+                            <div class="status-bar"><span>9:41</span><span>5G</span></div>
+                            <div class="app-header">
+                                <div class="app-icon">护</div>
+                                <div class="app-name">阅读助手</div>
+                            </div>
+                            <div class="app-content">
+                                <div class="chat-bubble bot" style="max-width:100%;">
+                                    <div class="result-card">
+                                        <div class="result-title">阿托伐他汀钙片</div>
+                                        <div class="result-text">
+                                            每日一次，每次一片<br>
+                                            晚饭后服用<br><br>
+                                            这是降血脂的药，帮助控制血脂水平。
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="bottom-actions">
+                                <div></div>
+                                <div class="voice-btn">
+                                    <svg viewBox="0 0 24 24"><path d="M12 14c1.66 0 3-1.34 3-3V5c0-1.66-1.34-3-3-3S9 3.34 9 5v6c0 1.66 1.34 3 3 3z"/></svg>
+                                </div>
+                                <div class="camera-btn-sm">
+                                    <svg viewBox="0 0 24 24"><path d="M12 15.2a3.2 3.2 0 100-6.4 3.2 3.2 0 000 6.4z"/><path d="M9 2L7.17 4H4c-1.1 0-2 .9-2 2v12c0 1.1.9 2 2 2h16c1.1 0 2-.9 2-2V6c0-1.1-.9-2-2-2h-3.17L15 2H9z"/></svg>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="annotation">
+                        <div class="circle-highlight blue"></div>
+                        <div>
+                            <div class="label-box">点击相机拍照</div>
+                            <div class="label-desc">对准药盒或报告</div>
+                        </div>
+                    </div>
+                </div>
+                <div class="subtitle-bar">点击相机按钮，拍照识别文字</div>
+            </div>
+        </div>
+
+        <!-- 场景06: 紧急呼叫 -->
+        <div class="scene" id="scene06">
+            <div class="scene-main">
+                <div class="scene-top-bar">
+                    <div class="step-badge">5</div>
+                    <div class="step-title">紧急呼叫</div>
+                </div>
+                <div class="scene-body center-only" style="position:relative;">
+                    <div class="phone">
+                        <div class="phone-screen">
+                            <div class="status-bar"><span>9:41</span><span>5G</span></div>
+                            <div class="app-header">
+                                <div class="app-icon">护</div>
+                                <div class="app-name">银龄知护</div>
+                            </div>
+                            <div class="app-content">
+                                <div class="home-grid">
+                                    <div class="home-card">
+                                        <div class="card-icon"></div>
+                                        <div class="card-title">阅读助手</div>
+                                    </div>
+                                    <div class="home-card">
+                                        <div class="card-icon">🏥</div>
+                                        <div class="card-title">报告解读</div>
+                                    </div>
+                                    <div class="home-card">
+                                        <div class="card-icon">💊</div>
+                                        <div class="card-title">用药提醒</div>
+                                    </div>
+                                    <div class="home-card">
+                                        <div class="card-icon">👨‍👩‍👧</div>
+                                        <div class="card-title">照护端</div>
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="bottom-actions">
+                                <div class="emergency-btn-sm" style="animation:pulse 1.5s infinite;">
+                                    <svg viewBox="0 0 24 24"><path d="M20.01 15.38c-1.23 0-2.42-.2-3.53-.56a.977.977 0 0 0-1.01.24l-1.57 1.97c-2.83-1.35-5.48-3.9-6.89-6.83l1.95-1.66c.27-.28.35-.67.24-1.02-.37-1.11-.56-2.3-.56-3.53 0-.54-.45-.99-.99-.99H4.19C3.65 3 3 3.24 3 3.99 3 13.28 10.73 21 20.01 21c.71 0 .99-.63.99-1.18v-3.45c0-.54-.45-.99-.99-.99z"/></svg>
+                                </div>
+                                <div class="voice-btn">
+                                    <svg viewBox="0 0 24 24"><path d="M12 14c1.66 0 3-1.34 3-3V5c0-1.66-1.34-3-3-3S9 3.34 9 5v6c0 1.66 1.34 3 3 3z"/></svg>
+                                </div>
+                                <div class="camera-btn-sm">
+                                    <svg viewBox="0 0 24 24"><path d="M12 15.2a3.2 3.2 0 100-6.4 3.2 3.2 0 000 6.4z"/><path d="M9 2L7.17 4H4c-1.1 0-2 .9-2 2v12c0 1.1.9 2 2 2h16c1.1 0 2-.9 2-2V6c0-1.1-.9-2-2-2h-3.17L15 2H9z"/></svg>
+                                </div>
+                            </div>
+                        </div>
+                        <!-- 弹窗 -->
+                        <div class="modal">
+                            <div class="modal-icon">🆘</div>
+                            <div class="modal-title">紧急呼叫</div>
+                            <div class="modal-text">
+                                正在呼叫紧急联系人...<br><br>
+                                女儿：张女士<br>
+                                138****1234
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <div class="subtitle-bar">红色按钮 = 紧急呼叫 · 摇一摇也能呼叫</div>
+            </div>
+        </div>
+
+        <!-- 场景07: 片尾 -->
+        <div class="scene scene-outro" id="scene07">
+            <div class="outro-content">
+                <div class="logo-circle">护</div>
+                <h2>银龄知护</h2>
+                <div class="contact">客服热线：400-123-4567</div>
+                <div class="blessing">祝您健康幸福！</div>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        // 场景配置：与旁白音频时长完全一致
+        const scenes = [
+            { id: 'scene01', start: 0, duration: 6.74 },
+            { id: 'scene02', start: 6.74, duration: 8.83 },
+            { id: 'scene03', start: 15.57, duration: 21.77 },
+            { id: 'scene04', start: 37.34, duration: 14.28 },
+            { id: 'scene05', start: 51.62, duration: 12.70 },
+            { id: 'scene06', start: 64.32, duration: 12.70 },
+            { id: 'scene07', start: 77.02, duration: 6.38 }
+        ];
+
+        const totalDuration = 83.40;
+        let currentTime = 0;
+        let isPlaying = false;
+        let animationId = null;
+
+        const progressBar = document.getElementById('progressBar');
+
+        function getCurrentScene(time) {
+            for (const scene of scenes) {
+                if (time >= scene.start && time < scene.start + scene.duration) {
+                    return scene;
+                }
+            }
+            return scenes[scenes.length - 1];
+        }
+
+        function updateScene(time) {
+            const current = getCurrentScene(time);
+
+            scenes.forEach(s => {
+                const el = document.getElementById(s.id);
+                el.classList.toggle('active', s.id === current.id);
+            });
+
+            progressBar.style.width = (time / totalDuration * 100) + '%';
+
+            // 场景03: 依次高亮卡片
+            if (current.id === 'scene03') {
+                const elapsed = time - current.start;
+                const cards = ['card1', 'card2', 'card3', 'card4'];
+                const highlightDuration = current.duration / cards.length;
+                cards.forEach((cardId, i) => {
+                    const card = document.getElementById(cardId);
+                    if (card) {
+                        const isActive = elapsed >= i * highlightDuration && elapsed < (i + 1) * highlightDuration;
+                        card.classList.toggle('highlight', isActive);
+                    }
+                });
+            }
+        }
+
+        function play() {
+            if (isPlaying) return;
+            isPlaying = true;
+            let lastTime = performance.now();
+
+            function tick(now) {
+                if (!isPlaying) return;
+                currentTime += (now - lastTime) / 1000;
+                lastTime = now;
+                if (currentTime >= totalDuration) {
+                    currentTime = totalDuration;
+                    isPlaying = false;
+                }
+                updateScene(currentTime);
+                animationId = requestAnimationFrame(tick);
+            }
+
+            animationId = requestAnimationFrame(tick);
+        }
+
+        function pause() {
+            isPlaying = false;
+            if (animationId) cancelAnimationFrame(animationId);
+        }
+
+        function reset() {
+            pause();
+            currentTime = 0;
+            updateScene(0);
+        }
+
+        updateScene(0);
+
+        document.addEventListener('keydown', (e) => {
+            if (e.code === 'Space') { e.preventDefault(); isPlaying ? pause() : play(); }
+            else if (e.code === 'KeyR') reset();
+        });
+
+        document.getElementById('videoContainer').addEventListener('click', () => {
+            isPlaying ? pause() : play();
+        });
+
+        console.log('视频总时长:', totalDuration, '秒');
+        console.log('按空格键播放/暂停，按R重置');
+    </script>
+</body>
+</html>

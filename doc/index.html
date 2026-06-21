@@ -1,0 +1,2964 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>银龄知护 - 社会公益方向·语音助老 Demo</title>
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Noto+Sans+SC:wght@300;400;500;600;700&display=swap');
+
+        :root {
+            --primary: #10B981;
+            --primary-dark: #059669;
+            --primary-light: #D1FAE5;
+            --primary-bg: #F0FDF9;
+            --accent: #3B82F6;
+            --accent-light: #DBEAFE;
+            --bg: #F9FAFB;
+            --card: #FFFFFF;
+            --text: #1F2937;
+            --text-secondary: #6B7280;
+            --text-light: #9CA3AF;
+            --border: #E5E7EB;
+            --warning: #F59E0B;
+            --warning-light: #FEF3C7;
+            --error: #EF4444;
+            --error-light: #FEE2E2;
+            --success: #10B981;
+            --font-size-base: 16px;
+        }
+
+        /* 黑夜模式 */
+        body.dark-mode {
+            --bg: #111827;
+            --card: #1F2937;
+            --text: #F9FAFB;
+            --text-secondary: #9CA3AF;
+            --text-light: #6B7280;
+            --border: #374151;
+            --primary-light: #064E3B;
+            --primary-bg: #064E3B;
+            --accent-light: #1E3A5F;
+            --warning-light: #78350F;
+            --error-light: #7F1D1D;
+        }
+
+        /* 字体大小级别 */
+        body.font-small { --font-size-base: 14px; }
+        body.font-medium { --font-size-base: 16px; }
+        body.font-large { --font-size-base: 18px; }
+        body.font-xlarge { --font-size-base: 20px; }
+
+        body { font-size: var(--font-size-base); }
+
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+
+        body {
+            font-family: 'Noto Sans SC', sans-serif;
+            background: var(--bg);
+            color: var(--text);
+            line-height: 1.6;
+            overflow-x: hidden;
+        }
+
+        .top-bar {
+            background: var(--card);
+            border-bottom: 1px solid var(--border);
+            padding: 0 32px;
+            height: 56px;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+        }
+
+        .logo {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            font-size: 18px;
+            font-weight: 700;
+            color: var(--primary);
+        }
+
+        .logo-icon {
+            width: 32px;
+            height: 32px;
+            background: var(--primary);
+            border-radius: 8px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: white;
+            font-weight: 700;
+            font-size: 16px;
+        }
+
+        .top-tabs {
+            display: flex;
+            gap: 4px;
+        }
+
+        .top-tab {
+            padding: 6px 14px;
+            font-size: 14px;
+            color: var(--text-secondary);
+            text-decoration: none;
+            border-radius: 8px;
+            transition: all 0.2s;
+            cursor: pointer;
+        }
+
+        .top-tab:hover { background: var(--bg); }
+        .top-tab.active { color: var(--primary); background: var(--primary-light); font-weight: 600; }
+
+        .top-badge {
+            padding: 5px 12px;
+            background: var(--accent-light);
+            color: var(--accent);
+            border-radius: 20px;
+            font-size: 12px;
+            font-weight: 500;
+        }
+
+        .top-video-btn {
+            padding: 6px 16px;
+            background: linear-gradient(135deg, var(--error), #DC2626);
+            color: white;
+            border: none;
+            border-radius: 20px;
+            font-size: 13px;
+            font-weight: 600;
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            gap: 6px;
+            transition: all 0.3s;
+            box-shadow: 0 2px 8px rgba(239,68,68,0.3);
+            animation: video-btn-pulse 3s ease-in-out infinite;
+        }
+
+        @keyframes video-btn-pulse {
+            0%, 100% { box-shadow: 0 2px 8px rgba(239,68,68,0.3); }
+            50% { box-shadow: 0 2px 16px rgba(239,68,68,0.6); }
+        }
+
+        .top-video-btn:hover {
+            transform: scale(1.05);
+            box-shadow: 0 4px 20px rgba(239,68,68,0.5);
+        }
+
+        .top-video-btn svg {
+            width: 16px;
+            height: 16px;
+            fill: white;
+        }
+
+        .top-controls {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+
+        .top-control-btn {
+            width: 36px;
+            height: 36px;
+            border-radius: 10px;
+            background: var(--bg);
+            border: 1px solid var(--border);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            cursor: pointer;
+            font-size: 18px;
+            transition: all 0.2s;
+        }
+
+        .top-control-btn:hover {
+            background: var(--primary-light);
+            border-color: var(--primary);
+        }
+
+        .top-control-btn.active {
+            background: var(--primary);
+            border-color: var(--primary);
+            color: white;
+        }
+
+        .font-size-group {
+            display: flex;
+            align-items: center;
+            gap: 2px;
+            background: var(--bg);
+            border-radius: 10px;
+            border: 1px solid var(--border);
+            padding: 2px;
+        }
+
+        .font-btn {
+            width: 30px;
+            height: 30px;
+            border-radius: 8px;
+            background: transparent;
+            border: none;
+            cursor: pointer;
+            font-weight: 700;
+            color: var(--text-secondary);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            transition: all 0.2s;
+        }
+
+        .font-btn:nth-child(1) { font-size: 12px; }
+        .font-btn:nth-child(2) { font-size: 14px; }
+        .font-btn:nth-child(3) { font-size: 17px; }
+        .font-btn:nth-child(4) { font-size: 20px; }
+
+        .font-btn:hover { background: var(--primary-light); }
+        .font-btn.active { background: var(--primary); color: white; }
+
+        /* 字体大小 - 通过 transform 缩放实现全局效果 */
+        body.font-small .center-area { transform: scale(0.88); transform-origin: top left; }
+        body.font-small .right-panel { transform: scale(0.88); transform-origin: top center; }
+        body.font-small .phone-wrapper { gap: 8px; }
+        body.font-large .center-area { transform: scale(1.12); transform-origin: top left; }
+        body.font-large .right-panel { transform: scale(1.12); transform-origin: top center; }
+        body.font-large .phone-wrapper { gap: 24px; }
+        body.font-xlarge .center-area { transform: scale(1.22); transform-origin: top left; }
+        body.font-xlarge .right-panel { transform: scale(1.22); transform-origin: top center; }
+        body.font-xlarge .phone-wrapper { gap: 32px; }
+
+        /* 黑夜模式图标增强 - 使用更强的发光和亮度 */
+        body.dark-mode .assistant-dot {
+            box-shadow: 0 0 12px rgba(16,185,129,0.8);
+            filter: brightness(1.3);
+        }
+        body.dark-mode .voice-btn {
+            box-shadow: 0 0 30px rgba(16,185,129,0.7), 0 4px 20px rgba(16,185,129,0.4);
+        }
+        body.dark-mode .camera-btn {
+            box-shadow: 0 0 20px rgba(59,130,246,0.7), 0 2px 10px rgba(59,130,246,0.4);
+        }
+        body.dark-mode .emergency-float {
+            box-shadow: 0 0 20px rgba(239,68,68,0.7), 0 2px 10px rgba(239,68,68,0.4);
+        }
+        body.dark-mode .logo-icon {
+            box-shadow: 0 0 12px rgba(16,185,129,0.6);
+            filter: brightness(1.2);
+        }
+        body.dark-mode .home-card-icon { filter: brightness(1.5) saturate(1.3) contrast(1.1); }
+        body.dark-mode .card-icon { filter: brightness(1.5) saturate(1.3) contrast(1.1); }
+        body.dark-mode .reminder-icon {
+            box-shadow: 0 0 10px rgba(16,185,129,0.7);
+            filter: brightness(1.3);
+        }
+        body.dark-mode .gesture-icon { filter: brightness(1.5) contrast(1.2); }
+        body.dark-mode .wearable-icon { filter: brightness(1.5) contrast(1.2); }
+        body.dark-mode .event-dot { box-shadow: 0 0 6px currentColor; }
+        body.dark-mode .online-dot { box-shadow: 0 0 6px var(--primary); }
+        body.dark-mode .ai-node-icon { filter: brightness(1.4) saturate(1.2); }
+        body.dark-mode .reminder-banner-icon {
+            box-shadow: 0 0 12px rgba(16,185,129,0.6);
+            filter: brightness(1.3);
+        }
+        body.dark-mode .chain-dot { box-shadow: 0 0 5px var(--primary); }
+        body.dark-mode .family-item .dot { box-shadow: 0 0 5px var(--accent); }
+        body.dark-mode .stat-num { text-shadow: 0 0 10px rgba(16,185,129,0.5); }
+        body.dark-mode .voice-btn svg { filter: brightness(1.4); }
+        body.dark-mode .camera-btn svg { filter: brightness(1.4); }
+        body.dark-mode .emergency-float svg { filter: brightness(1.4); }
+        body.dark-mode .home-card { border: 1px solid rgba(255,255,255,0.08); }
+        body.dark-mode .phone-tab svg { filter: brightness(1.4); }
+        body.dark-mode .sidebar-icon { filter: brightness(1.3); }
+
+        /* 紧急快捷卡片 - 紧凑化展示（不破坏原有结构）*/
+        .quick-call-btn {
+            box-shadow: 0 4px 12px rgba(0,0,0,0.15);
+            padding: 8px 4px !important;
+            border-radius: 10px !important;
+        }
+        .quick-call-btn > div:first-child { font-size: 20px !important; margin-bottom: 2px !important; }
+        .quick-call-btn > div:nth-child(2) { font-size: 16px !important; letter-spacing: 1px !important; }
+        .quick-call-btn > div:last-child { font-size: 10px !important; margin-top: 1px !important; }
+        .quick-call-btn:hover {
+            transform: scale(1.05);
+            box-shadow: 0 6px 20px rgba(0,0,0,0.25);
+        }
+        .quick-call-btn:active {
+            transform: scale(0.98);
+        }
+        /* 紧凑版快捷卡片样式 */
+        .quick-call-btn-compact {
+            background: #1F2937;
+            color: white;
+            border: none;
+            border-radius: 10px;
+            padding: 8px 4px;
+            cursor: pointer;
+            text-align: center;
+            transition: all 0.3s;
+            box-shadow: 0 2px 8px rgba(0,0,0,0.15);
+        }
+        .quick-call-btn-compact:hover {
+            transform: scale(1.05);
+            box-shadow: 0 4px 16px rgba(0,0,0,0.25);
+        }
+        .quick-call-btn-compact:active {
+            transform: scale(0.95);
+        }
+        .quick-call-btn-compact .quick-icon-compact {
+            font-size: 18px;
+            margin-bottom: 2px;
+            line-height: 1;
+        }
+        .quick-call-btn-compact .quick-num-compact {
+            font-size: 14px;
+            font-weight: 800;
+            letter-spacing: 1px;
+        }
+        .quick-call-btn-compact.quick-fire { background: #F59E0B; }
+        .quick-call-btn-compact.quick-medical { background: var(--error); }
+        .quick-call-btn-compact.quick-family { background: var(--primary); }
+
+        /* 脉冲动画 */
+        .pulse-dot {
+            display: inline-block;
+            width: 8px; height: 8px;
+            border-radius: 50%;
+            background: var(--primary);
+            margin-right: 6px;
+        }
+
+        @keyframes pulse {
+            0%, 100% { transform: scale(1); opacity: 1; }
+            50% { transform: scale(1.4); opacity: 0.7; }
+        }
+
+        .main-layout {
+            display: flex;
+            height: calc(100vh - 56px);
+            overflow: hidden;
+        }
+
+        .sidebar {
+            width: 200px;
+            background: var(--card);
+            border-right: 1px solid var(--border);
+            padding: 12px 8px;
+            display: flex;
+            flex-direction: column;
+            gap: 2px;
+            flex-shrink: 0;
+        }
+
+        .sidebar-item {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            padding: 10px 12px;
+            border-radius: 10px;
+            text-decoration: none;
+            color: var(--text-secondary);
+            font-size: 14px;
+            font-weight: 500;
+            transition: all 0.2s;
+            cursor: pointer;
+        }
+
+        .sidebar-item:hover { background: var(--bg); color: var(--text); }
+        .sidebar-item.active { background: var(--primary-light); color: var(--primary); font-weight: 600; }
+
+        .sidebar-icon {
+            width: 32px;
+            height: 32px;
+            border-radius: 8px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 15px;
+            flex-shrink: 0;
+        }
+
+        .sidebar-item.active .sidebar-icon {
+            background: var(--primary);
+            color: white;
+        }
+
+        .center-area {
+            flex: 1;
+            padding: 16px 20px;
+            display: flex;
+            flex-direction: column;
+            gap: 12px;
+            min-width: 0;
+            overflow: hidden;
+        }
+
+        .page-header {
+            flex-shrink: 0;
+        }
+
+        .page-title {
+            font-size: 22px;
+            font-weight: 700;
+            color: var(--text);
+        }
+
+        .page-desc {
+            font-size: 13px;
+            color: var(--text-secondary);
+            margin-top: 2px;
+        }
+
+        .phone-wrapper {
+            display: flex;
+            align-items: flex-start;
+            gap: 16px;
+            flex: 1;
+            min-height: 0;
+            overflow: hidden;
+        }
+
+        .phone-frame {
+            width: 280px;
+            height: 540px;
+            background: #F5F5F5;
+            border-radius: 32px;
+            padding: 8px;
+            box-shadow: 0 12px 40px rgba(0,0,0,0.1);
+            flex-shrink: 0;
+        }
+
+        .phone-screen {
+            width: 100%;
+            height: 100%;
+            background: var(--bg);
+            border-radius: 26px;
+            overflow: hidden;
+            position: relative;
+            display: flex;
+            flex-direction: column;
+        }
+
+        .phone-status-bar {
+            height: 36px;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            padding: 0 20px;
+            font-size: 12px;
+            font-weight: 600;
+            color: var(--text);
+            flex-shrink: 0;
+        }
+
+        .phone-app-header {
+            padding: 0 14px 10px;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            border-bottom: 1px solid var(--border);
+            flex-shrink: 0;
+        }
+
+        .assistant-dot {
+            width: 26px;
+            height: 26px;
+            border-radius: 50%;
+            background: var(--primary);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 13px;
+            flex-shrink: 0;
+            color: white;
+            font-weight: 600;
+        }
+
+        .online-dot {
+            display: inline-block;
+            width: 7px;
+            height: 7px;
+            background: var(--primary);
+            border-radius: 50%;
+            margin-right: 4px;
+        }
+
+        .phone-app-title {
+            font-size: 16px;
+            font-weight: 700;
+        }
+
+        .phone-app-sub {
+            font-size: 11px;
+            color: var(--text-light);
+        }
+
+        .phone-content {
+            flex: 1;
+            overflow-y: auto;
+            padding: 10px 14px;
+            min-height: 0;
+        }
+
+        .phone-content::-webkit-scrollbar { display: none; }
+
+        .chat-area {
+            display: flex;
+            flex-direction: column;
+            gap: 10px;
+            padding-bottom: 76px;
+        }
+
+        .chat-msg {
+            display: flex;
+            gap: 8px;
+            max-width: 90%;
+            opacity: 0;
+            transform: translateY(10px);
+            transition: all 0.3s ease-out;
+        }
+
+        .chat-msg.show { opacity: 1; transform: translateY(0); }
+
+        .chat-msg.assistant { align-self: flex-start; }
+        .chat-msg.user { align-self: flex-end; flex-direction: row-reverse; }
+
+        .chat-bubble {
+            padding: 8px 12px;
+            border-radius: 14px;
+            font-size: 12px;
+            line-height: 1.5;
+        }
+
+        .chat-msg.assistant .chat-bubble {
+            background: var(--card);
+            border-bottom-left-radius: 4px;
+            box-shadow: 0 1px 3px rgba(0,0,0,0.06);
+        }
+
+        .chat-msg.user .chat-bubble {
+            background: var(--primary);
+            color: white;
+            border-bottom-right-radius: 4px;
+        }
+
+        .chat-time {
+            font-size: 9px;
+            color: var(--text-light);
+            margin-top: 3px;
+        }
+
+        .ocr-card {
+            background: var(--card);
+            border-radius: 12px;
+            padding: 10px;
+            box-shadow: 0 1px 4px rgba(0,0,0,0.06);
+            border: 1px solid var(--border);
+        }
+
+        .ocr-img-area {
+            width: 100%;
+            height: 60px;
+            background: linear-gradient(135deg, #F3F4F6, #E5E7EB);
+            border-radius: 8px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: var(--text-light);
+            font-size: 12px;
+            margin-bottom: 8px;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .ocr-img-area.scanning::after {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: -100%;
+            width: 60%;
+            height: 100%;
+            background: linear-gradient(90deg, transparent, rgba(16, 185, 129, 0.2), transparent);
+            animation: scan 1.5s linear infinite;
+        }
+
+        @keyframes scan {
+            from { left: -60%; }
+            to { left: 100%; }
+        }
+
+        .ocr-img-area.done {
+            background: linear-gradient(135deg, var(--primary-light), #E5E7EB);
+            border: 1px solid rgba(16, 185, 129, 0.3);
+        }
+
+        .ocr-highlight { color: var(--primary-dark); font-weight: 600; }
+
+        .voice-btn {
+            position: absolute;
+            bottom: 72px;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 56px;
+            height: 56px;
+            border-radius: 50%;
+            background: linear-gradient(135deg, var(--primary), var(--primary-dark));
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            box-shadow: 0 4px 20px rgba(16, 185, 129, 0.4);
+            cursor: pointer;
+            transition: transform 0.1s;
+            z-index: 10;
+        }
+
+        .voice-btn:active { transform: translateX(-50%) scale(0.92); }
+
+        .voice-btn.listening {
+            animation: voice-pulse 1.5s ease-in-out infinite;
+        }
+
+        @keyframes voice-pulse {
+            0%, 100% { box-shadow: 0 4px 20px rgba(16, 185, 129, 0.4), 0 0 0 0 rgba(16, 185, 129, 0.3); }
+            50% { box-shadow: 0 4px 20px rgba(16, 185, 129, 0.4), 0 0 0 16px rgba(16, 185, 129, 0); }
+        }
+
+        .voice-btn svg { width: 24px; height: 24px; fill: white; }
+
+        .camera-btn {
+            position: absolute;
+            bottom: 76px;
+            right: 20px;
+            width: 40px;
+            height: 40px;
+            border-radius: 50%;
+            background: var(--accent);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            box-shadow: 0 2px 10px rgba(59, 130, 246, 0.3);
+            cursor: pointer;
+            transition: transform 0.1s;
+            z-index: 10;
+        }
+
+        .camera-btn:active { transform: scale(0.92); }
+        .camera-btn svg { width: 20px; height: 20px; fill: white; }
+
+        .emergency-float {
+            position: absolute;
+            bottom: 76px;
+            left: 20px;
+            width: 36px;
+            height: 36px;
+            border-radius: 50%;
+            background: var(--error);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            box-shadow: 0 2px 10px rgba(239, 68, 68, 0.3);
+            cursor: pointer;
+            z-index: 10;
+        }
+
+        .emergency-float:active { transform: scale(0.92); }
+        .emergency-float svg { width: 18px; height: 18px; fill: white; }
+
+        .home-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 8px;
+            padding: 8px;
+        }
+
+        .home-card {
+            background: var(--card);
+            border-radius: 12px;
+            padding: 12px;
+            text-align: center;
+            box-shadow: 0 1px 3px rgba(0,0,0,0.06);
+            cursor: pointer;
+            transition: transform 0.2s;
+        }
+
+        .home-card:active { transform: scale(0.95); }
+
+        .home-card-icon {
+            font-size: 28px;
+            margin-bottom: 4px;
+        }
+
+        .home-card-title {
+            font-size: 13px;
+            font-weight: 700;
+            color: var(--text);
+        }
+
+        .home-card-desc {
+            font-size: 10px;
+            color: var(--text-secondary);
+            margin-top: 2px;
+        }
+
+        .multi-modal-bar {
+            display: flex;
+            gap: 4px;
+            padding: 6px 8px;
+        }
+
+        .multi-modal-btn {
+            flex: 1;
+            padding: 6px 4px;
+            background: var(--card);
+            border: 1px solid var(--border);
+            border-radius: 8px;
+            font-size: 10px;
+            color: var(--text-secondary);
+            cursor: pointer;
+            text-align: center;
+        }
+
+        .multi-modal-btn:active { background: var(--primary-light); }
+
+        .gesture-hint {
+            background: var(--primary-bg);
+            border-radius: 8px;
+            padding: 6px 8px;
+            display: flex;
+            align-items: center;
+            gap: 6px;
+            font-size: 10px;
+            color: var(--primary-dark);
+            margin: 0 8px;
+        }
+
+        .gesture-icon { font-size: 14px; }
+
+        .active-reminder {
+            background: linear-gradient(135deg, var(--primary-light), var(--accent-light));
+            border-radius: 12px;
+            padding: 10px;
+            margin: 0 8px 8px;
+            animation: reminder-pulse 2s ease-in-out infinite;
+        }
+
+        @keyframes reminder-pulse {
+            0%, 100% { box-shadow: 0 0 0 0 rgba(16, 185, 129, 0.3); }
+            50% { box-shadow: 0 0 0 8px rgba(16, 185, 129, 0); }
+        }
+
+        .reminder-header {
+            display: flex;
+            align-items: center;
+            gap: 6px;
+            margin-bottom: 6px;
+        }
+
+        .reminder-icon {
+            width: 28px;
+            height: 28px;
+            border-radius: 50%;
+            background: var(--primary);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 14px;
+        }
+
+        .reminder-title {
+            font-size: 12px;
+            font-weight: 700;
+            color: var(--primary-dark);
+        }
+
+        .reminder-med {
+            font-size: 11px;
+            color: var(--text-secondary);
+        }
+
+        .reminder-actions {
+            display: flex;
+            gap: 4px;
+            margin-top: 6px;
+        }
+
+        .reminder-action-btn {
+            flex: 1;
+            padding: 6px;
+            border: none;
+            border-radius: 8px;
+            font-size: 10px;
+            font-weight: 600;
+            cursor: pointer;
+        }
+
+        .reminder-action-btn.confirm { background: var(--primary); color: white; }
+        .reminder-action-btn.snooze { background: var(--bg); color: var(--text-secondary); }
+
+        .fallback-hint {
+            background: var(--warning-light);
+            border-radius: 10px;
+            padding: 8px;
+            font-size: 11px;
+            color: #92400E;
+            margin: 0 8px;
+        }
+
+        .fallback-title {
+            font-weight: 700;
+            margin-bottom: 4px;
+        }
+
+        .fallback-options {
+            display: flex;
+            flex-direction: column;
+            gap: 3px;
+        }
+
+        .fallback-option {
+            display: flex;
+            align-items: center;
+            gap: 4px;
+        }
+
+        .fallback-num {
+            width: 16px;
+            height: 16px;
+            border-radius: 50%;
+            background: var(--warning);
+            color: white;
+            font-size: 9px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            flex-shrink: 0;
+        }
+
+        .dialect-badge {
+            background: var(--warning-light);
+            color: var(--warning);
+            font-size: 9px;
+            padding: 2px 6px;
+            border-radius: 10px;
+            font-weight: 600;
+        }
+
+        .p2-badge {
+            background: var(--accent-light);
+            color: var(--accent);
+            font-size: 9px;
+            padding: 2px 6px;
+            border-radius: 10px;
+            font-weight: 600;
+        }
+
+        .p1-badge {
+            background: var(--warning-light);
+            color: var(--warning);
+            font-size: 9px;
+            padding: 2px 6px;
+            border-radius: 10px;
+            font-weight: 600;
+        }
+
+        .p0-badge {
+            background: var(--primary-light);
+            color: var(--primary);
+            font-size: 9px;
+            padding: 2px 6px;
+            border-radius: 10px;
+            font-weight: 600;
+        }
+
+        .profile-menu-item {
+            background: var(--card);
+            border-radius: 10px;
+            padding: 10px 12px;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            margin-bottom: 6px;
+            font-size: 12px;
+            cursor: pointer;
+            box-shadow: 0 1px 2px rgba(0,0,0,0.06);
+        }
+
+        .profile-menu-item:active { opacity: 0.8; }
+
+        .emergency-btn-full {
+            margin: 12px;
+            padding: 12px;
+            background: linear-gradient(135deg, var(--error), #DC2626);
+            color: white;
+            border: none;
+            border-radius: 12px;
+            font-size: 14px;
+            font-weight: 700;
+            cursor: pointer;
+            text-align: center;
+            box-shadow: 0 2px 8px rgba(239, 68, 68, 0.3);
+        }
+
+        .emergency-btn-full:active { transform: scale(0.95); }
+
+        .family-panel {
+            background: var(--accent-light);
+            border-radius: 10px;
+            padding: 10px;
+            margin: 0 8px 8px;
+        }
+
+        .family-panel-title {
+            font-size: 11px;
+            font-weight: 700;
+            color: var(--accent);
+            margin-bottom: 6px;
+            display: flex;
+            align-items: center;
+            gap: 4px;
+        }
+
+        .family-item {
+            display: flex;
+            align-items: center;
+            gap: 6px;
+            font-size: 10px;
+            color: var(--text-secondary);
+            padding: 3px 0;
+        }
+
+        .family-item .dot {
+            width: 6px;
+            height: 6px;
+            border-radius: 50%;
+            background: var(--accent);
+            flex-shrink: 0;
+        }
+
+        .family-status {
+            margin-left: auto;
+            font-size: 9px;
+            color: var(--primary);
+            font-weight: 500;
+        }
+
+        .gesture-cards {
+            display: grid;
+            grid-template-columns: 1fr 1fr 1fr;
+            gap: 4px;
+            padding: 6px 8px;
+        }
+
+        .gesture-card {
+            background: var(--card);
+            border-radius: 8px;
+            padding: 8px 4px;
+            text-align: center;
+            border: 1px solid var(--border);
+        }
+
+        .gesture-card-icon {
+            font-size: 20px;
+            margin-bottom: 2px;
+        }
+
+        .gesture-card-label {
+            font-size: 9px;
+            color: var(--text-secondary);
+        }
+
+        .wearable-panel {
+            background: var(--warning-light);
+            border-radius: 10px;
+            padding: 10px;
+            margin: 0 8px 8px;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+
+        .wearable-icon {
+            font-size: 24px;
+        }
+
+        .wearable-text {
+            font-size: 10px;
+            color: #92400E;
+        }
+
+        .wearable-text strong {
+            display: block;
+            font-size: 11px;
+        }
+
+        .voice-train-panel {
+            background: var(--accent-light);
+            border-radius: 10px;
+            padding: 10px;
+            margin: 0 8px 8px;
+        }
+
+        .voice-train-title {
+            font-size: 11px;
+            font-weight: 700;
+            color: var(--accent);
+            margin-bottom: 6px;
+        }
+
+        .voice-train-items {
+            display: flex;
+            flex-direction: column;
+            gap: 4px;
+        }
+
+        .voice-train-item {
+            display: flex;
+            align-items: center;
+            gap: 6px;
+            font-size: 10px;
+            color: var(--text-secondary);
+        }
+
+        .voice-train-item .check {
+            color: var(--primary);
+        }
+
+        .phone-tab-bar {
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            right: 0;
+            height: 60px;
+            background: var(--card);
+            border-top: 1px solid var(--border);
+            display: flex;
+            justify-content: space-around;
+            align-items: center;
+            padding-bottom: 8px;
+            flex-shrink: 0;
+        }
+
+        .phone-tab {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            gap: 2px;
+            color: var(--text-light);
+            font-size: 9px;
+            cursor: pointer;
+        }
+
+        .phone-tab.active { color: var(--primary); }
+        .phone-tab svg { width: 20px; height: 20px; fill: currentColor; }
+
+        .demo-hint {
+            position: absolute;
+            bottom: 140px;
+            left: 0;
+            right: 0;
+            text-align: center;
+            color: var(--text-light);
+            font-size: 11px;
+            animation: hint-bounce 2s ease-in-out infinite;
+            z-index: 5;
+        }
+
+        @keyframes hint-bounce {
+            0%, 100% { opacity: 0.5; transform: translateY(0); }
+            50% { opacity: 1; transform: translateY(-4px); }
+        }
+
+        .fallback-hint {
+            background: var(--warning-light);
+            border-radius: 10px;
+            padding: 8px 10px;
+            font-size: 11px;
+            color: #92400E;
+            display: flex;
+            align-items: center;
+            gap: 6px;
+            margin-top: 8px;
+            animation: fadeIn 0.5s ease;
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(5px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        .fallback-hint .hint-icon { font-size: 14px; }
+
+        .active-reminder-banner {
+            background: linear-gradient(135deg, var(--primary-light), var(--accent-light));
+            border-radius: 12px;
+            padding: 12px;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            animation: reminder-slide 0.5s ease;
+        }
+
+        @keyframes reminder-slide {
+            from { opacity: 0; transform: translateX(-20px); }
+            to { opacity: 1; transform: translateX(0); }
+        }
+
+        .reminder-banner-icon {
+            width: 36px;
+            height: 36px;
+            border-radius: 50%;
+            background: var(--primary);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 18px;
+            flex-shrink: 0;
+            animation: reminder-pulse 1.5s ease-in-out infinite;
+        }
+
+        @keyframes reminder-pulse {
+            0%, 100% { transform: scale(1); }
+            50% { transform: scale(1.1); }
+        }
+
+        .reminder-banner-text { flex: 1; }
+        .reminder-banner-title { font-size: 13px; font-weight: 700; color: var(--primary-dark); }
+        .reminder-banner-desc { font-size: 11px; color: var(--text-secondary); margin-top: 2px; }
+
+        .reminder-banner-btns { display: flex; gap: 6px; }
+
+        .reminder-banner-btn {
+            padding: 6px 12px;
+            border: none;
+            border-radius: 8px;
+            font-size: 11px;
+            font-weight: 600;
+            cursor: pointer;
+        }
+
+        .reminder-banner-btn.confirm { background: var(--primary); color: white; }
+        .reminder-banner-btn.later { background: var(--bg); color: var(--text-secondary); }
+
+        .right-panel {
+            width: 360px;
+            padding: 16px;
+            display: flex;
+            flex-direction: column;
+            gap: 12px;
+            flex-shrink: 0;
+            overflow-y: auto;
+        }
+
+        .panel-card {
+            background: var(--card);
+            border-radius: 14px;
+            padding: 16px;
+            border: 1px solid var(--border);
+        }
+
+        .panel-title {
+            font-size: 14px;
+            font-weight: 700;
+            margin-bottom: 10px;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+
+        .panel-badge {
+            font-size: 10px;
+            padding: 2px 8px;
+            border-radius: 16px;
+            font-weight: 500;
+        }
+
+        .panel-badge.running { background: var(--primary-light); color: var(--primary); }
+        .panel-badge.warning { background: var(--warning-light); color: var(--warning); }
+        .panel-badge.info { background: var(--accent-light); color: var(--accent); }
+
+        .stats-row {
+            display: flex;
+            gap: 10px;
+        }
+
+        .stat-box {
+            flex: 1;
+            background: var(--bg);
+            border-radius: 10px;
+            padding: 12px;
+            text-align: center;
+        }
+
+        .stat-num {
+            font-size: 20px;
+            font-weight: 700;
+            color: var(--primary);
+        }
+
+        .stat-label {
+            font-size: 11px;
+            color: var(--text-secondary);
+        }
+
+        .event-item {
+            display: flex;
+            gap: 10px;
+            padding: 10px 0;
+            border-bottom: 1px solid var(--border);
+        }
+
+        .event-item:last-child { border-bottom: none; }
+
+        .event-dot {
+            width: 7px;
+            height: 7px;
+            border-radius: 50%;
+            background: var(--primary);
+            margin-top: 5px;
+            flex-shrink: 0;
+        }
+
+        .event-dot.warning { background: var(--warning); }
+        .event-dot.error { background: var(--error); }
+
+        .event-title {
+            font-size: 12px;
+            font-weight: 600;
+        }
+
+        .event-desc {
+            font-size: 11px;
+            color: var(--text-secondary);
+            margin-top: 2px;
+        }
+
+        .event-time {
+            font-size: 10px;
+            color: var(--text-light);
+        }
+
+        .safety-tip {
+            background: var(--warning-light);
+            border-radius: 10px;
+            padding: 10px;
+            display: flex;
+            gap: 8px;
+            font-size: 11px;
+            color: #92400E;
+        }
+
+        .safety-tip .icon { font-size: 14px; flex-shrink: 0; }
+
+        .chain-box {
+            background: var(--primary-bg);
+            border-radius: 10px;
+            padding: 12px;
+        }
+
+        .chain-title {
+            font-size: 12px;
+            font-weight: 700;
+            color: var(--primary-dark);
+            margin-bottom: 8px;
+        }
+
+        .chain-item {
+            display: flex;
+            align-items: center;
+            gap: 6px;
+            font-size: 11px;
+            color: var(--text-secondary);
+            padding: 3px 0;
+        }
+
+        .chain-dot {
+            width: 5px;
+            height: 5px;
+            border-radius: 50%;
+            background: var(--primary);
+            flex-shrink: 0;
+        }
+
+        .ai-network-box {
+            background: linear-gradient(135deg, var(--primary-bg), var(--accent-light));
+            border-radius: 10px;
+            padding: 12px;
+            border: 1px solid rgba(16, 185, 129, 0.2);
+        }
+
+        .ai-network-title {
+            font-size: 12px;
+            font-weight: 700;
+            color: var(--primary-dark);
+            margin-bottom: 10px;
+            display: flex;
+            align-items: center;
+            gap: 6px;
+        }
+
+        .ai-network-nodes {
+            display: flex;
+            flex-direction: column;
+            gap: 8px;
+        }
+
+        .ai-node {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            background: rgba(255,255,255,0.7);
+            border-radius: 8px;
+            padding: 8px 10px;
+        }
+
+        .ai-node-icon {
+            width: 28px;
+            height: 28px;
+            border-radius: 8px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 14px;
+            flex-shrink: 0;
+        }
+
+        .ai-node-icon.senior { background: var(--primary-light); }
+        .ai-node-icon.family { background: var(--accent-light); }
+        .ai-node-icon.community { background: var(--warning-light); }
+
+        .ai-node-label {
+            font-size: 11px;
+            font-weight: 600;
+            color: var(--text);
+        }
+
+        .ai-node-desc {
+            font-size: 10px;
+            color: var(--text-secondary);
+        }
+
+        .ai-node-status {
+            margin-left: auto;
+            display: flex;
+            align-items: center;
+            gap: 4px;
+            font-size: 9px;
+            color: var(--primary);
+            font-weight: 500;
+        }
+
+        .ai-node-status .pulse {
+            width: 6px;
+            height: 6px;
+            border-radius: 50%;
+            background: var(--primary);
+            animation: node-pulse 2s ease-in-out infinite;
+        }
+
+        @keyframes node-pulse {
+            0%, 100% { opacity: 1; transform: scale(1); }
+            50% { opacity: 0.5; transform: scale(0.8); }
+        }
+
+        .ai-connector {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            height: 12px;
+            position: relative;
+        }
+
+        .ai-connector::before {
+            content: '';
+            position: absolute;
+            left: 50%;
+            top: 0;
+            width: 2px;
+            height: 100%;
+            background: linear-gradient(to bottom, var(--primary), var(--accent));
+            opacity: 0.3;
+        }
+
+        .ai-connector .arrow {
+            font-size: 10px;
+            color: var(--primary);
+            opacity: 0.5;
+        }
+
+        .phone-side-info {
+            flex: 1;
+            display: flex;
+            flex-direction: column;
+            gap: 10px;
+            min-height: 0;
+            overflow-y: auto;
+        }
+
+        .phone-side-info::-webkit-scrollbar { display: none; }
+
+        .info-card {
+            background: var(--card);
+            border-radius: 12px;
+            padding: 12px;
+            border: 1px solid var(--border);
+        }
+
+        .info-title {
+            font-size: 13px;
+            font-weight: 700;
+            margin-bottom: 6px;
+        }
+
+        .info-text {
+            font-size: 12px;
+            color: var(--text-secondary);
+            line-height: 1.5;
+        }
+
+        .home-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 8px;
+            padding: 8px;
+        }
+
+        .home-card {
+            background: var(--card);
+            border-radius: 12px;
+            padding: 10px;
+            text-align: center;
+            box-shadow: 0 1px 3px rgba(0,0,0,0.06);
+            cursor: pointer;
+            transition: transform 0.2s;
+        }
+
+        .home-card:active { transform: scale(0.95); }
+
+        .home-card-icon {
+            font-size: 24px;
+            margin-bottom: 4px;
+        }
+
+        .home-card-title {
+            font-size: 12px;
+            font-weight: 600;
+            color: var(--text);
+        }
+
+        .home-card-desc {
+            font-size: 10px;
+            color: var(--text-secondary);
+            margin-top: 2px;
+        }
+
+        .med-list {
+            padding: 10px;
+            display: flex;
+            flex-direction: column;
+            gap: 8px;
+        }
+
+        .med-item {
+            background: var(--card);
+            border-radius: 10px;
+            padding: 10px;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            box-shadow: 0 1px 3px rgba(0,0,0,0.06);
+        }
+
+        .med-icon {
+            width: 32px;
+            height: 32px;
+            border-radius: 8px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 16px;
+        }
+
+        .med-icon.morning { background: #FEF3C7; }
+        .med-icon.noon { background: #DBEAFE; }
+        .med-icon.evening { background: #D1FAE5; }
+
+        .med-name {
+            font-size: 13px;
+            font-weight: 600;
+        }
+
+        .med-time {
+            font-size: 11px;
+            color: var(--text-secondary);
+        }
+
+        .med-status {
+            margin-left: auto;
+            padding: 3px 6px;
+            border-radius: 10px;
+            font-size: 10px;
+            font-weight: 500;
+        }
+
+        .med-status.taken { background: var(--primary-light); color: var(--primary); }
+        .med-status.pending { background: var(--warning-light); color: var(--warning); }
+        .med-status.missed { background: var(--error-light); color: var(--error); }
+
+        .report-summary {
+            padding: 10px;
+        }
+
+        .report-card {
+            background: var(--card);
+            border-radius: 10px;
+            padding: 10px;
+            box-shadow: 0 1px 3px rgba(0,0,0,0.06);
+            margin-bottom: 8px;
+        }
+
+        .report-title {
+            font-size: 13px;
+            font-weight: 600;
+            margin-bottom: 6px;
+        }
+
+        .report-section {
+            font-size: 11px;
+            color: var(--text-secondary);
+            padding: 4px 0;
+            border-bottom: 1px solid var(--border);
+        }
+
+        .report-section:last-child { border-bottom: none; }
+
+        .report-tag {
+            display: inline-block;
+            padding: 2px 6px;
+            border-radius: 8px;
+            font-size: 9px;
+            font-weight: 500;
+            margin-right: 4px;
+        }
+
+        .report-tag.normal { background: var(--primary-light); color: var(--primary); }
+        .report-tag.abnormal { background: var(--error-light); color: var(--error); }
+        .report-tag.warning { background: var(--warning-light); color: var(--warning); }
+
+        .record-list {
+            padding: 10px;
+            display: flex;
+            flex-direction: column;
+            gap: 6px;
+        }
+
+        .record-item {
+            background: var(--card);
+            border-radius: 8px;
+            padding: 8px 10px;
+            font-size: 11px;
+            box-shadow: 0 1px 2px rgba(0,0,0,0.06);
+        }
+
+        .record-time {
+            font-size: 9px;
+            color: var(--text-light);
+            margin-top: 2px;
+        }
+
+        .reminder-list {
+            padding: 10px;
+            display: flex;
+            flex-direction: column;
+            gap: 6px;
+        }
+
+        .reminder-item {
+            background: var(--card);
+            border-radius: 8px;
+            padding: 8px 10px;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            font-size: 11px;
+            box-shadow: 0 1px 2px rgba(0,0,0,0.06);
+        }
+
+        .reminder-time {
+            font-weight: 600;
+            color: var(--primary);
+        }
+
+        .reminder-toggle {
+            margin-left: auto;
+            width: 36px;
+            height: 20px;
+            background: var(--border);
+            border-radius: 10px;
+            position: relative;
+            cursor: pointer;
+            transition: background 0.2s;
+        }
+
+        .reminder-toggle.active { background: var(--primary); }
+
+        .reminder-toggle::after {
+            content: '';
+            position: absolute;
+            top: 2px;
+            left: 2px;
+            width: 16px;
+            height: 16px;
+            background: white;
+            border-radius: 50%;
+            transition: transform 0.2s;
+        }
+
+        .reminder-toggle.active::after {
+            transform: translateX(16px);
+        }
+
+        .profile-section {
+            padding: 16px 12px;
+            text-align: center;
+        }
+
+        .profile-avatar {
+            width: 52px;
+            height: 52px;
+            border-radius: 50%;
+            background: var(--primary-light);
+            margin: 0 auto 8px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 20px;
+        }
+
+        .profile-name {
+            font-size: 14px;
+            font-weight: 700;
+        }
+
+        .profile-info {
+            font-size: 11px;
+            color: var(--text-secondary);
+            margin-top: 3px;
+        }
+
+        .profile-menu {
+            padding: 0 12px;
+            margin-top: 12px;
+        }
+
+        .profile-menu-item {
+            background: var(--card);
+            border-radius: 10px;
+            padding: 10px 12px;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            margin-bottom: 6px;
+            font-size: 12px;
+            cursor: pointer;
+            box-shadow: 0 1px 2px rgba(0,0,0,0.06);
+        }
+
+        .profile-menu-item:active { opacity: 0.8; }
+
+        .emergency-btn {
+            margin: 12px;
+            padding: 12px;
+            background: linear-gradient(135deg, var(--error), #DC2626);
+            color: white;
+            border: none;
+            border-radius: 12px;
+            font-size: 14px;
+            font-weight: 700;
+            cursor: pointer;
+            text-align: center;
+            box-shadow: 0 2px 8px rgba(239, 68, 68, 0.3);
+        }
+
+        .emergency-btn:active { transform: scale(0.95); }
+
+        .multi-modal-bar {
+            display: flex;
+            gap: 6px;
+            padding: 8px;
+            justify-content: center;
+        }
+
+        .multi-modal-btn {
+            padding: 6px 10px;
+            background: var(--card);
+            border: 1px solid var(--border);
+            border-radius: 8px;
+            font-size: 10px;
+            color: var(--text-secondary);
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            gap: 4px;
+        }
+
+        .multi-modal-btn:active { background: var(--primary-light); }
+
+        .modal-overlay {
+            position: fixed;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: rgba(0,0,0,0.5);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            z-index: 1000;
+            opacity: 0;
+            visibility: hidden;
+            transition: all 0.3s;
+        }
+
+        .modal-overlay.show { opacity: 1; visibility: visible; }
+
+        .modal-content {
+            background: var(--card);
+            border-radius: 18px;
+            padding: 20px;
+            width: 90%;
+            max-width: 300px;
+            transform: scale(0.9);
+            transition: transform 0.3s;
+        }
+
+        .modal-overlay.show .modal-content { transform: scale(1); }
+
+        .modal-title {
+            font-size: 16px;
+            font-weight: 700;
+            margin-bottom: 10px;
+        }
+
+        .modal-text {
+            font-size: 13px;
+            color: var(--text-secondary);
+            line-height: 1.6;
+            margin-bottom: 14px;
+        }
+
+        .modal-btns {
+            display: flex;
+            gap: 8px;
+        }
+
+        .modal-btn {
+            flex: 1;
+            padding: 10px;
+            border: none;
+            border-radius: 8px;
+            font-size: 13px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: opacity 0.2s;
+        }
+
+        .modal-btn:active { opacity: 0.8; }
+
+        .modal-btn.primary { background: var(--primary); color: white; }
+        .modal-btn.secondary { background: var(--bg); color: var(--text); }
+        .modal-btn.warning { background: var(--warning); color: white; }
+        .modal-btn.danger { background: var(--error); color: white; }
+
+        .family-panel {
+            background: var(--accent-light);
+            border-radius: 10px;
+            padding: 10px;
+        }
+
+        .family-panel-title {
+            font-size: 11px;
+            font-weight: 700;
+            color: var(--accent);
+            margin-bottom: 6px;
+        }
+
+        .family-item {
+            display: flex;
+            align-items: center;
+            gap: 6px;
+            font-size: 10px;
+            color: var(--text-secondary);
+            padding: 3px 0;
+        }
+
+        .family-item .dot {
+            width: 6px;
+            height: 6px;
+            border-radius: 50%;
+            background: var(--accent);
+            flex-shrink: 0;
+        }
+
+        .gesture-hint {
+            background: var(--primary-bg);
+            border-radius: 8px;
+            padding: 8px;
+            display: flex;
+            align-items: center;
+            gap: 6px;
+            font-size: 10px;
+            color: var(--primary-dark);
+        }
+
+        .gesture-icon {
+            font-size: 16px;
+        }
+
+        .wearable-hint {
+            background: var(--warning-light);
+            border-radius: 8px;
+            padding: 8px;
+            display: flex;
+            align-items: center;
+            gap: 6px;
+            font-size: 10px;
+            color: #92400E;
+        }
+
+        .voice-train-hint {
+            background: var(--accent-light);
+            border-radius: 8px;
+            padding: 8px;
+            display: flex;
+            align-items: center;
+            gap: 6px;
+            font-size: 10px;
+            color: var(--accent);
+        }
+
+        .p3-badge {
+            background: var(--primary-light);
+            color: var(--primary);
+            font-size: 9px;
+            padding: 2px 6px;
+            border-radius: 10px;
+            font-weight: 600;
+        }
+
+        .p2-badge {
+            background: var(--accent-light);
+            color: var(--accent);
+            font-size: 9px;
+            padding: 2px 6px;
+            border-radius: 10px;
+            font-weight: 600;
+        }
+
+        .p1-badge {
+            background: var(--warning-light);
+            color: var(--warning);
+            font-size: 9px;
+            padding: 2px 6px;
+            border-radius: 10px;
+            font-weight: 600;
+        }
+
+        @media (max-width: 1200px) {
+            .right-panel { width: 300px; }
+            .phone-side-info { display: none; }
+        }
+
+        /* 视频模态框 */
+        .video-modal {
+            position: fixed;
+            top: 0; left: 0; right: 0; bottom: 0;
+            background: rgba(0,0,0,0.85);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            z-index: 2000;
+            opacity: 0;
+            visibility: hidden;
+            transition: all 0.3s;
+        }
+
+        .video-modal.show { opacity: 1; visibility: visible; }
+
+        .video-modal-content {
+            width: 90%;
+            max-width: 1000px;
+            background: var(--card);
+            border-radius: 20px;
+            overflow: hidden;
+            transform: scale(0.9);
+            transition: transform 0.3s;
+        }
+
+        .video-modal.show .video-modal-content { transform: scale(1); }
+
+        .video-modal-header {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            padding: 16px 24px;
+            border-bottom: 1px solid var(--border);
+        }
+
+        .video-modal-title {
+            font-size: 18px;
+            font-weight: 700;
+        }
+
+        .video-close-btn {
+            width: 36px; height: 36px;
+            border-radius: 50%;
+            background: var(--bg);
+            border: 1px solid var(--border);
+            cursor: pointer;
+            font-size: 20px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            transition: all 0.2s;
+        }
+
+        .video-close-btn:hover { background: var(--error-light); color: var(--error); }
+
+        .video-modal-body {
+            padding: 0;
+        }
+
+        .video-modal-body video {
+            width: 100%;
+            display: block;
+            border-radius: 0 0 20px 20px;
+        }
+    </style>
+</head>
+<body>
+
+    <header class="top-bar">
+        <div class="logo">
+            <div class="logo-icon">护</div>
+            银龄知护
+        </div>
+        <nav class="top-tabs">
+            <a class="top-tab active" onclick="switchTopTab(this)">社会公益方向</a>
+            <a class="top-tab" onclick="switchTopTab(this)">公益助老服务</a>
+            <a class="top-tab" onclick="switchTopTab(this)">银龄知护 Demo</a>
+        </nav>
+        <div class="top-controls">
+            <button class="top-video-btn" onclick="openVideoModal()">
+                <svg viewBox="0 0 24 24"><path d="M8 5v14l11-7z"/></svg>
+                视频介绍
+            </button>
+            <div class="font-size-group">
+                <button class="font-btn" onclick="setFontSize('small')" title="小字">A</button>
+                <button class="font-btn active" onclick="setFontSize('medium')" title="标准">A</button>
+                <button class="font-btn" onclick="setFontSize('large')" title="大字">A</button>
+                <button class="font-btn" onclick="setFontSize('xlarge')" title="特大">A</button>
+            </div>
+            <div class="top-control-btn" id="themeBtn" onclick="toggleTheme()" title="切换主题">🌙</div>
+        </div>
+        <span class="top-badge">公益助老版</span>
+    </header>
+
+    <div class="main-layout">
+        <aside class="sidebar">
+            <a class="sidebar-item active" onclick="switchSidebar(this, 'home')">
+                <span class="sidebar-icon">首</span>
+                老人端首页
+            </a>
+            <a class="sidebar-item" onclick="switchSidebar(this, 'reading')">
+                <span class="sidebar-icon">读</span>
+                阅读助手
+            </a>
+            <a class="sidebar-item" onclick="switchSidebar(this, 'report')">
+                <span class="sidebar-icon">医</span>
+                报告解读
+            </a>
+            <a class="sidebar-item" onclick="switchSidebar(this, 'medication')">
+                <span class="sidebar-icon">药</span>
+                用药提醒
+            </a>
+            <a class="sidebar-item" onclick="switchSidebar(this, 'care')">
+                <span class="sidebar-icon">护</span>
+                公益照护端
+            </a>
+            <a class="sidebar-item" onclick="openVideoModal()" style="margin-top: auto; border-top: 1px solid var(--border); padding-top: 12px;">
+                <span class="sidebar-icon">▶</span>
+                使用教程
+            </a>
+        </aside>
+
+        <main class="center-area">
+            <div class="page-header" id="pageTitleArea">
+                <h1 class="page-title">老人端首页</h1>
+                <p class="page-desc">语音对话，轻松生活。</p>
+            </div>
+
+            <div class="phone-wrapper">
+                <div class="phone-frame">
+                    <div class="phone-screen">
+                        <div class="phone-status-bar">
+                            <span>9:41</span>
+                            <span> 5G 🔋</span>
+                        </div>
+                        <div class="phone-app-header" id="phoneHeader">
+                            <div class="assistant-dot">护</div>
+                            <div>
+                                <div class="phone-app-title" id="phoneAppTitle">银龄知护</div>
+                                <div class="phone-app-sub"><span class="online-dot"></span>在线</div>
+                            </div>
+                        </div>
+                        <div class="phone-content" id="phoneContent">
+                            <div id="currentPage"></div>
+                        </div>
+
+                        <div class="demo-hint" id="demoHint">点击麦克风开始体验</div>
+
+                        <div class="emergency-float" id="emergencyBtn" onclick="handleEmergency()" title="紧急呼叫">
+                            <svg viewBox="0 0 24 24"><path d="M20.01 15.38c-1.23 0-2.42-.2-3.53-.56a.977.977 0 0 0-1.01.24l-1.57 1.97c-2.83-1.35-5.48-3.9-6.89-6.83l1.95-1.66c.27-.28.35-.67.24-1.02-.37-1.11-.56-2.3-.56-3.53 0-.54-.45-.99-.99-.99H4.19C3.65 3 3 3.24 3 3.99 3 13.28 10.73 21 20.01 21c.71 0 .99-.63.99-1.18v-3.45c0-.54-.45-.99-.99-.99z"/></svg>
+                        </div>
+
+                        <div class="voice-btn" id="voiceBtn" onclick="handleVoiceBtn()">
+                            <svg viewBox="0 0 24 24"><path d="M12 14c1.66 0 3-1.34 3-3V5c0-1.66-1.34-3-3-3S9 3.34 9 5v6c0 1.66 1.34 3 3 3zm5.91-3c-.49 0-.9.36-.98.85C16.52 14.2 14.47 16 12 16s-4.52-1.8-4.93-4.15c-.08-.49-.49-.85-.98-.85-.61 0-1.09.54-1 1.14.49 3 2.89 5.35 5.91 5.78V20c0 .55.45 1 1 1s1-.45 1-1v-2.08c3.02-.43 5.42-2.78 5.91-5.78.1-.6-.39-1.14-1-1.14z"/></svg>
+                        </div>
+
+                        <div class="camera-btn" id="cameraBtn" onclick="handleCameraBtn()" title="拍照识别">
+                            <svg viewBox="0 0 24 24"><path d="M12 15.2a3.2 3.2 0 100-6.4 3.2 3.2 0 000 6.4z"/><path d="M9 2L7.17 4H4c-1.1 0-2 .9-2 2v12c0 1.1.9 2 2 2h16c1.1 0 2-.9 2-2V6c0-1.1-.9-2-2-2h-3.17L15 2H9zm3 15c-2.76 0-5-2.24-5-5s2.24-5 5-5 5 2.24 5 5-2.24 5-5 5z"/></svg>
+                        </div>
+
+                        <div class="camera-btn" id="cameraBtn" onclick="handleCameraBtn()" title="拍照识别">
+                            <svg viewBox="0 0 24 24"><path d="M12 15.2a3.2 3.2 0 100-6.4 3.2 3.2 0 000 6.4z"/><path d="M9 2L7.17 4H4c-1.1 0-2 .9-2 2v12c0 1.1.9 2 2 2h16c1.1 0 2-.9 2-2V6c0-1.1-.9-2-2-2h-3.17L15 2H9zm3 15c-2.76 0-5-2.24-5-5s2.24-5 5-5 5 2.24 5 5-2.24 5-5 5z"/></svg>
+                        </div>
+
+                        <div class="phone-tab-bar">
+                            <div class="phone-tab active" onclick="switchPhoneTab(this, 0)">
+                                <svg viewBox="0 0 24 24"><path d="M20 2H4c-1.1 0-2 .9-2 2v18l4-4h14c1.1 0 2-.9 2-2V4c0-1.1-.9-2-2-2z"/></svg>
+                                <span>对话</span>
+                            </div>
+                            <div class="phone-tab" onclick="switchPhoneTab(this, 1)">
+                                <svg viewBox="0 0 24 24"><path d="M19 3H5c-1.1 0-2 .9-2 2v14c0 1.1.9 2 2 2h14c1.1 0 2-.9 2-2V5c0-1.1-.9-2-2-2zm-5 14H7v-2h7v2zm3-4H7v-2h10v2zm0-4H7V7h10v2z"/></svg>
+                                <span>记录</span>
+                            </div>
+                            <div class="phone-tab" onclick="switchPhoneTab(this, 2)">
+                                <svg viewBox="0 0 24 24"><path d="M20 3h-1V1h-2v2H7V1H5v2H4c-1.1 0-2 .9-2 2v16c0 1.1.9 2 2 2h16c1.1 0 2-.9 2-2V5c0-1.1-.9-2-2-2zm0 18H4V8h16v13z"/></svg>
+                                <span>提醒</span>
+                            </div>
+                            <div class="phone-tab" onclick="switchPhoneTab(this, 3)">
+                                <svg viewBox="0 0 24 24"><path d="M12 12c2.21 0 4-1.79 4-4s-1.79-4-4-4-4 1.79-4 4 1.79 4 4 4zm0 2c-2.67 0-8 1.34-8 4v2h16v-2c0-2.66-5.33-4-8-4z"/></svg>
+                                <span>我的</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="phone-side-info" id="sideInfo">
+                    <!-- 紧急快捷卡片 -->
+                    <div class="panel-card" style="border: 2px solid var(--error); background: linear-gradient(135deg, var(--error-light), #FFF5F5);">
+                        <div class="panel-title" style="color: var(--error);">
+                            <span class="pulse-dot" style="background: var(--error); animation: pulse 1.5s infinite;"></span>
+                            紧急快捷呼叫
+                        </div>
+                        <div style="display: grid; grid-template-columns: repeat(4, 1fr); gap: 6px;">
+                            <button class="quick-call-btn" onclick="handleQuickCall('110', '报警')" style="background: #1F2937; color: white; border: none; padding: 14px 8px; border-radius: 12px; cursor: pointer; text-align: center; transition: all 0.3s;">
+                                <div style="font-size: 28px; margin-bottom: 4px;">🚔</div>
+                                <div style="font-size: 22px; font-weight: 800; letter-spacing: 2px;">110</div>
+                                <div style="font-size: 11px; opacity: 0.8; margin-top: 2px;">报警</div>
+                            </button>
+                            <button class="quick-call-btn" onclick="handleQuickCall('119', '火警')" style="background: #F59E0B; color: white; border: none; padding: 14px 8px; border-radius: 12px; cursor: pointer; text-align: center; transition: all 0.3s;">
+                                <div style="font-size: 28px; margin-bottom: 4px;">🚒</div>
+                                <div style="font-size: 22px; font-weight: 800; letter-spacing: 2px;">119</div>
+                                <div style="font-size: 11px; opacity: 0.8; margin-top: 2px;">火警</div>
+                            </button>
+                            <button class="quick-call-btn" onclick="handleQuickCall('120', '急救')" style="background: var(--error); color: white; border: none; padding: 14px 8px; border-radius: 12px; cursor: pointer; text-align: center; transition: all 0.3s;">
+                                <div style="font-size: 28px; margin-bottom: 4px;">🚑</div>
+                                <div style="font-size: 22px; font-weight: 800; letter-spacing: 2px;">120</div>
+                                <div style="font-size: 11px; opacity: 0.8; margin-top: 2px;">急救</div>
+                            </button>
+                            <button class="quick-call-btn" onclick="handleQuickCall('contact', '紧急联系人')" style="background: var(--primary); color: white; border: none; padding: 14px 8px; border-radius: 12px; cursor: pointer; text-align: center; transition: all 0.3s;">
+                                <div style="font-size: 28px; margin-bottom: 4px;">👨‍👩‍</div>
+                                <div style="font-size: 18px; font-weight: 800; letter-spacing: 1px;">家属</div>
+                                <div style="font-size: 11px; opacity: 0.8; margin-top: 2px;">紧急联系</div>
+                            </button>
+                        </div>
+                        <div style="margin-top: 10px; padding: 8px 12px; background: rgba(255,255,255,0.7); border-radius: 8px; font-size: 11px; color: var(--text-secondary); text-align: center;">
+                            <span style="color: var(--error);">💡</span> 一键拨打，无需拨号。紧急情况下直接点击即可。
+                        </div>
+                    </div>
+
+                    <div class="info-card">
+                        <div class="info-title"> 多模态交互</div>
+                        <div class="info-text">
+                            语音说不清？没关系！支持拍照识别、大字按钮点击、摇一摇紧急呼叫，多种方式让老人轻松使用。
+                        </div>
+                    </div>
+                    <div class="info-card">
+                        <div class="info-title"> 报告解读</div>
+                        <div class="info-text">
+                            将体检报告、化验单等医学术语转化为通俗解释，标注风险提示，并整理需要咨询医生的问题清单。
+                        </div>
+                        <div class="safety-tip" style="margin-top: 8px;">
+                            <span class="icon">⚠️</span>
+                            <span>系统不做医疗诊断，不替代医生。涉及用药变更需家属或医生确认。</span>
+                        </div>
+                    </div>
+                    <div class="chain-box">
+                        <div class="chain-title">协同链路</div>
+                        <div class="chain-item"><span class="chain-dot"></span>识别老人口语指令</div>
+                        <div class="chain-item"><span class="chain-dot"></span>OCR 提取纸质内容</div>
+                        <div class="chain-item"><span class="chain-dot"></span>生成通俗解释与摘要</div>
+                        <div class="chain-item"><span class="chain-dot"></span>用药与健康风险拦截</div>
+                        <div class="chain-item"><span class="chain-dot"></span>同步家属端或社区助老人员</div>
+                    </div>
+                    <div class="ai-network-box">
+                        <div class="ai-network-title">
+                            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="3"/><path d="M12 1v2M12 21v2M4.22 4.22l1.42 1.42M18.36 18.36l1.42 1.42M1 12h2M21 12h2M4.22 19.78l1.42-1.42M18.36 5.64l1.42-1.42"/></svg>
+                            互联生态
+                        </div>
+                        <div class="ai-network-nodes">
+                            <div class="ai-node">
+                                <div class="ai-node-icon senior">👴</div>
+                                <div>
+                                    <div class="ai-node-label">老人端</div>
+                                    <div class="ai-node-desc">多模态交互</div>
+                                </div>
+                                <div class="ai-node-status"><span class="pulse"></span>在线</div>
+                            </div>
+                            <div class="ai-connector"><span class="arrow">↓</span></div>
+                            <div class="ai-node">
+                                <div class="ai-node-icon family"></div>
+                                <div>
+                                    <div class="ai-node-label">家属端</div>
+                                    <div class="ai-node-desc">远程协助</div>
+                                </div>
+                                <div class="ai-node-status"><span class="pulse"></span>已连接</div>
+                            </div>
+                            <div class="ai-connector"><span class="arrow">↓</span></div>
+                            <div class="ai-node">
+                                <div class="ai-node-icon community">🏥</div>
+                                <div>
+                                    <div class="ai-node-label">社区端</div>
+                                    <div class="ai-node-desc">志愿回访</div>
+                                </div>
+                                <div class="ai-node-status"><span class="pulse"></span>待命</div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </main>
+
+        <aside class="right-panel">
+            <div class="stats-row">
+                <div class="stat-box">
+                    <div class="stat-num" id="statTasks">4</div>
+                    <div class="stat-label">语音任务</div>
+                </div>
+                <div class="stat-box">
+                    <div class="stat-num" id="statIndex">91</div>
+                    <div class="stat-label">今日照护指数</div>
+                </div>
+            </div>
+
+            <div class="panel-card">
+                <div class="panel-title">
+                    多模态交互方案
+                    <span class="panel-badge info">P0</span>
+                </div>
+                <div style="font-size: 11px; color: var(--text-secondary); line-height: 1.7;">
+                    <strong style="color: var(--text);">大字按钮</strong><br>
+                    首页4个大功能卡片，不依赖语音也能操作。<br><br>
+                    <strong style="color: var(--text);">拍照识别</strong><br>
+                    一键拍照，自动OCR识别药盒和报告。<br><br>
+                    <strong style="color: var(--text);">紧急呼叫</strong><br>
+                    红色按钮一键呼叫紧急联系人。<br><br>
+                    <strong style="color: var(--text);">语音失败回退</strong><br>
+                    识别失败时提示改用按钮操作。<br><br>
+                    <strong style="color: var(--text);">家属远程设置</strong><br>
+                    子女可远程帮老人配置用药提醒。
+                </div>
+            </div>
+
+            <div class="panel-card">
+                <div class="panel-title">
+                    主动服务
+                    <span class="panel-badge running">P1</span>
+                </div>
+                <div style="font-size: 11px; color: var(--text-secondary); line-height: 1.7;">
+                    <strong style="color: var(--text);">主动提醒</strong><br>
+                    到点主动推送用药提醒，不等老人发起。<br><br>
+                    <strong style="color: var(--text);">方言识别</strong><br>
+                    支持普通话不标准、方言重的老人。<br><br>
+                    <strong style="color: var(--text);">摇一摇呼叫</strong><br>
+                    摇动设备触发紧急呼叫家属。
+                </div>
+            </div>
+
+            <div class="panel-card">
+                <div class="panel-title">
+                    进阶适老
+                    <span class="p2-badge">P2</span>
+                </div>
+                <div style="font-size: 11px; color: var(--text-secondary); line-height: 1.7;">
+                    <strong style="color: var(--text);">手势识别</strong><br>
+                    挥手/比V/OK手势触发功能。<br><br>
+                    <strong style="color: var(--text);">穿戴联动</strong><br>
+                    智能手表一键呼叫，不离身更安全。<br><br>
+                    <strong style="color: var(--text);">语音训练</strong><br>
+                    学习常用词汇，支持方言模式。
+                </div>
+            </div>
+
+            <div class="panel-card">
+                <div class="panel-title">照护事件流</div>
+                <div id="eventStream">
+                    <div class="event-item">
+                        <span class="event-dot"></span>
+                        <div style="flex:1">
+                            <div class="event-title">报告解读</div>
+                            <div class="event-desc">已生成通俗解释和需要问医生的问题。</div>
+                            <div class="event-time">23:08</div>
+                        </div>
+                    </div>
+                    <div class="event-item">
+                        <span class="event-dot warning"></span>
+                        <div style="flex:1">
+                            <div class="event-title">用药风险拦截</div>
+                            <div class="event-desc">检测到重复服药，已拦截并通知家属。</div>
+                            <div class="event-time">20:35</div>
+                        </div>
+                    </div>
+                    <div class="event-item">
+                        <span class="event-dot"></span>
+                        <div style="flex:1">
+                            <div class="event-title">阅读辅助</div>
+                            <div class="event-desc">已朗读药盒说明，老人选择慢速模式。</div>
+                            <div class="event-time">18:20</div>
+                        </div>
+                    </div>
+                    <div class="event-item">
+                        <span class="event-dot error"></span>
+                        <div style="flex:1">
+                            <div class="event-title">漏服预警</div>
+                            <div class="event-desc">下午降压药未确认服用，已通知家属。</div>
+                            <div class="event-time">15:42</div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="panel-card">
+                <div class="panel-title">今日状态</div>
+                <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 8px; font-size: 11px;">
+                    <div style="background: var(--bg); padding: 8px; border-radius: 8px; text-align: center;">
+                        <div style="font-size: 16px; font-weight: 700; color: var(--primary);" id="statCompleted">2</div>
+                        <div style="color: var(--text-secondary);">已完成照护任务</div>
+                    </div>
+                    <div style="background: var(--bg); padding: 8px; border-radius: 8px; text-align: center;">
+                        <div style="font-size: 16px; font-weight: 700; color: var(--accent);" id="statRisk">1</div>
+                        <div style="color: var(--text-secondary);">发现高风险事项</div>
+                    </div>
+                </div>
+            </div>
+        </aside>
+    </div>
+
+    <div class="modal-overlay" id="medModal">
+        <div class="modal-content">
+            <div class="modal-title" id="modalTitle">用药提醒</div>
+            <div class="modal-text" id="modalText">该吃药了</div>
+            <div class="modal-btns" id="modalBtns">
+                <button class="modal-btn secondary" onclick="handleModalAction('later')">稍后提醒</button>
+                <button class="modal-btn primary" onclick="handleModalAction('confirm')">我已服用</button>
+            </div>
+        </div>
+    </div>
+
+    <div class="modal-overlay" id="emergencyModal">
+        <div class="modal-content">
+            <div class="modal-title">🆘 紧急呼叫</div>
+            <div class="modal-text" id="emergencyText">正在呼叫紧急联系人...<br><br>女儿：张女士 138****1234</div>
+            <div class="modal-btns">
+                <button class="modal-btn secondary" onclick="cancelEmergency()">取消</button>
+                <button class="modal-btn danger" onclick="confirmEmergency()">确认呼叫</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- 视频模态框 -->
+    <div class="video-modal" id="videoModal">
+        <div class="video-modal-content">
+            <div class="video-modal-header">
+                <div class="video-modal-title">📺 银龄知护 - 使用教学视频</div>
+                <button class="video-close-btn" onclick="closeVideoModal()">✕</button>
+            </div>
+            <div class="video-modal-body">
+                <video id="tutorialVideo" controls preload="metadata" style="width:100%; background:#000;">
+                    <source src="../video/yinling-zhihu/output/yinling-zhihu-tutorial.mp4" type="video/mp4">
+                    您的浏览器不支持视频播放。
+                </video>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        let currentPageName = 'home';
+        let currentPhoneTab = 0;
+        let isVoiceRunning = false;
+        let voiceFailCount = 0;
+        let isReminderShowing = false;
+
+        const pageConfig = {
+            home: {
+                title: '老人端首页',
+                desc: '多模态交互，轻松生活。',
+                phoneTitle: '银龄知护'
+            },
+            reading: {
+                title: '阅读助手',
+                desc: '拍照识别，朗读给您听。',
+                phoneTitle: '阅读助手'
+            },
+            report: {
+                title: '报告解读',
+                desc: '把报告讲明白，同时保留医疗安全边界。',
+                phoneTitle: '报告解读'
+            },
+            medication: {
+                title: '用药提醒',
+                desc: '到点提醒，不再漏服。',
+                phoneTitle: '用药提醒'
+            },
+            care: {
+                title: '公益照护端',
+                desc: '家属与社区协同跟进。',
+                phoneTitle: '照护工作台'
+            }
+        };
+
+        function switchTopTab(el) {
+            document.querySelectorAll('.top-tab').forEach(t => t.classList.remove('active'));
+            el.classList.add('active');
+        }
+
+        function switchSidebar(el, pageName) {
+            document.querySelectorAll('.sidebar-item').forEach(s => s.classList.remove('active'));
+            el.classList.add('active');
+            currentPageName = pageName;
+            voiceFailCount = 0;
+            updatePage();
+        }
+
+        function switchPhoneTab(el, tabIndex) {
+            document.querySelectorAll('.phone-tab').forEach(t => t.classList.remove('active'));
+            el.classList.add('active');
+            currentPhoneTab = tabIndex;
+            renderPhoneContent();
+        }
+
+        function updatePage() {
+            const config = pageConfig[currentPageName];
+            document.getElementById('pageTitleArea').innerHTML = `
+                <h1 class="page-title">${config.title}</h1>
+                <p class="page-desc">${config.desc}</p>
+            `;
+            document.getElementById('phoneAppTitle').textContent = config.phoneTitle;
+            renderPhoneContent();
+        }
+
+        function renderPhoneContent() {
+            const container = document.getElementById('currentPage');
+            const demoHint = document.getElementById('demoHint');
+            const voiceBtn = document.getElementById('voiceBtn');
+            const cameraBtn = document.getElementById('cameraBtn');
+            
+            if (currentPhoneTab === 0) {
+                demoHint.style.display = 'block';
+                voiceBtn.style.display = 'flex';
+                cameraBtn.style.display = 'flex';
+                renderChatPage(container);
+            } else if (currentPhoneTab === 1) {
+                demoHint.style.display = 'none';
+                voiceBtn.style.display = 'none';
+                cameraBtn.style.display = 'none';
+                renderRecordPage(container);
+            } else if (currentPhoneTab === 2) {
+                demoHint.style.display = 'none';
+                voiceBtn.style.display = 'none';
+                cameraBtn.style.display = 'none';
+                renderReminderPage(container);
+            } else if (currentPhoneTab === 3) {
+                demoHint.style.display = 'none';
+                voiceBtn.style.display = 'none';
+                cameraBtn.style.display = 'none';
+                renderProfilePage(container);
+            }
+        }
+
+        function renderChatPage(container) {
+            if (currentPageName === 'home') {
+                renderHomePage(container);
+            } else {
+                const chatData = {
+                    reading: [
+                        { type: 'assistant', content: '请把要读的内容对准摄像头，或者点击右下角 📷 拍照。' },
+                    ],
+                    report: [
+                        { type: 'assistant', content: '请上传或拍照您的体检报告，我来帮您解读。<br><br>⚠️ 说明：解读仅供参考，不替代医生诊断。' },
+                    ],
+                    medication: [
+                        { type: 'assistant', content: '今日用药安排：<br>☀️ 早上：降压药 1片 <span class="med-status taken">已服</span><br> 晚上：降脂药 1片 <span class="med-status pending">待服</span>' },
+                    ],
+                    care: [
+                        { type: 'assistant', content: '今日照护摘要：<br>• 上午血压：135/85 mmHg<br>• 用药：早上降压药已确认<br>• 下午需要测量血压一次<br><br>家属端已同步更新。' },
+                    ]
+                };
+
+                const messages = chatData[currentPageName] || chatData.reading;
+                container.innerHTML = '<div class="chat-area" id="chatList"></div>';
+                const chatList = document.getElementById('chatList');
+                
+                messages.forEach((msg, i) => {
+                    setTimeout(() => {
+                        const msgEl = createMsg(msg.type, msg.content);
+                        chatList.appendChild(msgEl);
+                        requestAnimationFrame(() => msgEl.classList.add('show'));
+                    }, i * 100);
+                });
+            }
+        }
+
+        function renderHomePage(container) {
+            container.innerHTML = `
+                <div class="home-grid">
+                    <div class="home-card" onclick="quickAction('reading')">
+                        <div class="home-card-icon">📖</div>
+                        <div class="home-card-title">阅读助手</div>
+                        <div class="home-card-desc">拍照识别文字</div>
+                    </div>
+                    <div class="home-card" onclick="quickAction('report')">
+                        <div class="home-card-icon">🏥</div>
+                        <div class="home-card-title">报告解读</div>
+                        <div class="home-card-desc">看懂体检单</div>
+                    </div>
+                    <div class="home-card" onclick="quickAction('medication')">
+                        <div class="home-card-icon">💊</div>
+                        <div class="home-card-title">用药提醒</div>
+                        <div class="home-card-desc">到点提醒吃药</div>
+                    </div>
+                    <div class="home-card" onclick="quickAction('care')">
+                        <div class="home-card-icon"></div>
+                        <div class="home-card-title">照护端</div>
+                        <div class="home-card-desc">家属协同跟进</div>
+                    </div>
+                </div>
+                <div class="multi-modal-bar">
+                    <div class="multi-modal-btn" onclick="handleCameraBtn()">📷 拍照</div>
+                    <div class="multi-modal-btn" onclick="handleEmergency()"> 紧急</div>
+                    <div class="multi-modal-btn" onclick="showModal('手势操作', '👋 挥手：打开首页<br>✌️ 比V：打开阅读<br>👌 OK手势：确认服药<br><br>适合手部灵活的老人')">👋 手势</div>
+                </div>
+                <div class="gesture-hint">
+                    <span class="gesture-icon">💡</span>
+                    <span>说话听不清？试试点击上面大字按钮，或者摇一摇设备！</span>
+                </div>
+                <div class="active-reminder">
+                    <div class="reminder-header">
+                        <div class="reminder-icon">💊</div>
+                        <div>
+                            <div class="reminder-title">到点吃药</div>
+                            <div class="reminder-med">降压药 · 1片 · 12:00</div>
+                        </div>
+                    </div>
+                    <div class="reminder-actions">
+                        <button class="reminder-action-btn confirm" onclick="confirmMedication()"> 已服用</button>
+                        <button class="reminder-action-btn snooze" onclick="snoozeReminder()"> 稍后提醒</button>
+                    </div>
+                </div>
+                <div class="family-panel">
+                    <div class="family-panel-title">👨‍👩‍ 家属远程协助 <span class="family-status">在线</span></div>
+                    <div class="family-item"><span class="dot"></span><span>女儿已设置今日用药提醒</span></div>
+                    <div class="family-item"><span class="dot"></span><span>已同步体检报告至家属端</span></div>
+                    <div class="family-item"><span class="dot"></span><span>社区助老员可查看照护记录</span></div>
+                </div>
+                <div class="gesture-cards">
+                    <div class="gesture-card" onclick="quickAction('home')"><div class="gesture-card-icon">👋</div><div class="gesture-card-label">挥手回家</div></div>
+                    <div class="gesture-card" onclick="quickAction('reading')"><div class="gesture-card-icon">✌️</div><div class="gesture-card-label">比V阅读</div></div>
+                    <div class="gesture-card" onclick="confirmMedication()"><div class="gesture-card-icon">👌</div><div class="gesture-card-label">OK服药</div></div>
+                </div>
+                <div class="wearable-panel">
+                    <div class="wearable-icon">⌚</div>
+                    <div class="wearable-text">
+                        <strong>智能手表联动</strong>
+                        手表一键呼叫，不离身更安全
+                        <span class="p2-badge" style="margin-left:4px;">P2</span>
+                    </div>
+                </div>
+                <div class="voice-train-panel">
+                    <div class="voice-train-title">🗣️ 语音训练模式 <span class="p2-badge">P2</span></div>
+                    <div class="voice-train-items">
+                        <div class="voice-train-item"><span class="check">✓</span><span>已学习常用词汇：药、报告、血压</span></div>
+                        <div class="voice-train-item"><span class="check">✓</span><span>方言模式：四川话已启用</span></div>
+                        <div class="voice-train-item"><span class="check">✓</span><span>语速：慢速 · 音量：高</span></div>
+                    </div>
+                </div>
+            `;
+        }
+
+        function quickAction(pageName) {
+            const sidebarItems = document.querySelectorAll('.sidebar-item');
+            const pageMap = { home: 0, reading: 1, report: 2, medication: 3, care: 4 };
+            sidebarItems.forEach(s => s.classList.remove('active'));
+            sidebarItems[pageMap[pageName]].classList.add('active');
+            currentPageName = pageName;
+            voiceFailCount = 0;
+            updatePage();
+        }
+
+        function renderRecordPage(container) {
+            container.innerHTML = `
+                <div class="record-list">
+                    <div class="record-item">
+                        <div> 阅读了药品说明书</div>
+                        <div class="record-time">今天 08:30</div>
+                    </div>
+                    <div class="record-item">
+                        <div>💊 确认服用降压药</div>
+                        <div class="record-time">今天 08:00</div>
+                    </div>
+                    <div class="record-item">
+                        <div>📷 拍照识别了体检报告</div>
+                        <div class="record-time">昨天 15:20</div>
+                    </div>
+                    <div class="record-item">
+                        <div>📖 阅读了报纸文章</div>
+                        <div class="record-time">昨天 09:15</div>
+                    </div>
+                    <div class="record-item">
+                        <div>💊 确认服用降脂药</div>
+                        <div class="record-time">昨天 20:00</div>
+                    </div>
+                </div>
+            `;
+        }
+
+        function renderReminderPage(container) {
+            container.innerHTML = `
+                <div class="reminder-list">
+                    <div class="reminder-item">
+                        <div>
+                            <div class="reminder-time">08:00</div>
+                            <div style="font-size:10px;color:var(--text-secondary);">降压药 - 1片</div>
+                        </div>
+                        <div class="reminder-toggle active" onclick="toggleReminder(this)"></div>
+                    </div>
+                    <div class="reminder-item">
+                        <div>
+                            <div class="reminder-time">12:00</div>
+                            <div style="font-size:10px;color:var(--text-secondary);">维生素 - 2粒</div>
+                        </div>
+                        <div class="reminder-toggle active" onclick="toggleReminder(this)"></div>
+                    </div>
+                    <div class="reminder-item">
+                        <div>
+                            <div class="reminder-time">20:00</div>
+                            <div style="font-size:10px;color:var(--text-secondary);">降脂药 - 1片</div>
+                        </div>
+                        <div class="reminder-toggle active" onclick="toggleReminder(this)"></div>
+                    </div>
+                    <div class="reminder-item">
+                        <div>
+                            <div class="reminder-time">07:30</div>
+                            <div style="font-size:10px;color:var(--text-secondary);">测量血压</div>
+                        </div>
+                        <div class="reminder-toggle" onclick="toggleReminder(this)"></div>
+                    </div>
+                </div>
+            `;
+        }
+
+        function renderProfilePage(container) {
+            container.innerHTML = `
+                <div class="profile-section">
+                    <div class="profile-avatar">👤</div>
+                    <div class="profile-name">张大爷</div>
+                    <div class="profile-info">72岁 · 高血压 · 糖尿病</div>
+                </div>
+                <div class="profile-menu">
+                    <div class="profile-menu-item" onclick="showModal('个人档案', '姓名：张大爷\\n年龄：72岁\\n病史：高血压、糖尿病\\n家属：张女士（女儿）\\n电话：138****1234')">
+                        <span>📋 个人档案</span>
+                        <span>›</span>
+                    </div>
+                    <div class="profile-menu-item" onclick="showModal('紧急联系人', '女儿：张女士 138****1234\\n社区医生：李医生 139****5678\\n社区助老员：王阿姨 137****9012')">
+                        <span>🆘 紧急联系人</span>
+                        <span>›</span>
+                    </div>
+                    <div class="profile-menu-item" onclick="showModal('设置', '语音速度：慢速\\n字体大小：大号\\n提醒音量：高\\n夜间模式：关闭\\n方言模式：已开启')">
+                        <span>⚙️ 设置</span>
+                        <span>›</span>
+                    </div>
+                    <div class="profile-menu-item" onclick="showModal('帮助中心', '• 长按麦克风说话\\n• 点击大字按钮操作\\n• 摇一摇紧急呼叫\\n• 拍照识别文字\\n\\n客服热线：400-123-4567')">
+                        <span>❓ 帮助</span>
+                        <span>›</span>
+                    </div>
+                    <div class="profile-menu-item" onclick="showModal('家属远程协助', '女儿已通过手机帮您：\\n• 设置好今日用药提醒\\n• 添加复诊日期\\n• 同步体检报告\\n\\n如需修改，请让女儿在手机端操作')">
+                        <span>👨‍👩‍👧 家属协助</span>
+                        <span class="p1-badge">P0</span>
+                    </div>
+                </div>
+                <button class="emergency-btn" onclick="handleShake()"> 摇一摇紧急呼叫</button>
+            `;
+        }
+
+        function createMsg(type, content) {
+            const msg = document.createElement('div');
+            msg.className = 'chat-msg ' + type;
+            
+            if (type === 'assistant') {
+                msg.innerHTML = `
+                    <div class="assistant-dot">护</div>
+                    <div>
+                        <div class="chat-bubble">${content}</div>
+                        <div class="chat-time">${new Date().getHours()}:${String(new Date().getMinutes()).padStart(2, '0')}</div>
+                    </div>
+                `;
+            } else {
+                msg.innerHTML = `
+                    <div>
+                        <div class="chat-bubble">${content}</div>
+                        <div class="chat-time" style="text-align:right">${new Date().getHours()}:${String(new Date().getMinutes()).padStart(2, '0')}</div>
+                    </div>
+                `;
+            }
+            return msg;
+        }
+
+        function createFallbackHint() {
+            const msg = document.createElement('div');
+            msg.className = 'chat-msg assistant';
+            msg.innerHTML = `
+                <div class="assistant-dot">护</div>
+                <div>
+                    <div class="fallback-hint">
+                        <span class="hint-icon">💡</span>
+                        <div>
+                            <strong>没听清？试试其他方式：</strong><br>
+                            ① 点击右下角 📷 拍照识别<br>
+                             点击左侧菜单大字按钮<br>
+                            ③ 摇一摇设备呼叫家属
+                        </div>
+                    </div>
+                </div>
+            `;
+            return msg;
+        }
+
+        const voiceDialogs = {
+            home: [
+                { type: 'user', content: '今天该吃什么药？' },
+                { type: 'assistant', content: '今天您需要服用：<br>• 早上 8:00：降压药 1片 <span style="color:var(--success)">✓ 已服用</span><br>• 晚上 20:00：降脂药 1片 <span style="color:var(--warning)">待服用</span><br><br>到时间我会提醒您。' },
+            ],
+            reading: [
+                { type: 'user', content: '帮我读一下这个药盒' },
+                { type: 'assistant', content: '好的，请把药盒对准摄像头，或者点击右下角 📷 拍照。' },
+                { type: 'ocr', scanning: true },
+                { type: 'ocr', done: true },
+                { type: 'assistant', content: '识别结果：<span class="ocr-highlight">阿托伐他汀钙片</span><br>规格：20mg×7片<br>用法：每日一次，每次一片，晚饭后服用<br><br>💡 这是降血脂的药，已为您添加到提醒中。' },
+            ],
+            report: [
+                { type: 'user', content: '帮我看看这个报告' },
+                { type: 'assistant', content: '好的，请点击右下角 📷 拍照上传报告。' },
+                { type: 'ocr', scanning: true },
+                { type: 'ocr', done: true },
+                { type: 'assistant', content: '报告解读：<br><br><span class="report-tag abnormal">异常</span> <strong>血糖 8.5mmol/L</strong>（参考值 3.9-6.1）<br>血糖偏高，建议控制饮食，定期复查。<br><br><span class="report-tag warning">注意</span> <strong>血脂偏高</strong><br>建议低脂饮食，按医嘱服药。<br><br>⚠️ 建议下次就诊时咨询医生是否需要调整用药。<br><br><em>注：解读仅供参考，不替代医生诊断。</em>' },
+            ],
+            medication: [
+                { type: 'assistant', content: '晚上 20:00 到啦，该吃降脂药了。<br>药品：阿托伐他汀钙片<br>剂量：1片<br><br>请问您吃了吗？' },
+                { type: 'user', content: '我吃过了' },
+                { type: 'assistant', content: '好的，已记录您服用了降脂药。祝您晚安！🌙' },
+            ],
+            care: [
+                { type: 'assistant', content: '今日照护摘要已生成：<br><br>• 上午血压：135/85 mmHg<br>• 用药：早上降压药已确认<br>• 下午待办：测量血压一次<br>• 报告：血糖偏高，建议复诊<br><br>家属端已同步更新，社区助老员会跟进。' },
+            ]
+        };
+
+        async function handleVoiceBtn() {
+            const chatList = document.getElementById('chatList');
+            const demoHint = document.getElementById('demoHint');
+            const voiceBtn = document.getElementById('voiceBtn');
+            
+            if (!chatList) return;
+            
+            if (isVoiceRunning) {
+                chatList.innerHTML = '';
+                isVoiceRunning = false;
+                voiceBtn.classList.remove('listening');
+                voiceFailCount = 0;
+                demoHint.style.display = 'block';
+                return;
+            }
+
+            isVoiceRunning = true;
+            voiceBtn.classList.add('listening');
+            demoHint.style.display = 'none';
+            chatList.innerHTML = '';
+            voiceFailCount = 0;
+
+            const steps = voiceDialogs[currentPageName] || voiceDialogs.home;
+
+            for (const step of steps) {
+                let msg;
+                if (step.type === 'user') {
+                    if (voiceFailCount >= 2) {
+                        chatList.appendChild(createFallbackHint());
+                        requestAnimationFrame(() => chatList.lastChild.classList.add('show'));
+                        break;
+                    }
+                    if (step.content === '帮我读一下这个药盒' && voiceFailCount === 1) {
+                        msg = createMsg('user', '帮...我...读...药...盒...');
+                        chatList.appendChild(msg);
+                        requestAnimationFrame(() => msg.classList.add('show'));
+                        voiceFailCount++;
+                        await new Promise(r => setTimeout(r, 800));
+                        
+                        const retryMsg = createMsg('assistant', '没听清呢，您可以说慢一点，或者点击右下角 📷 拍照识别。');
+                        chatList.appendChild(retryMsg);
+                        requestAnimationFrame(() => retryMsg.classList.add('show'));
+                        await new Promise(r => setTimeout(r, 1000));
+                        continue;
+                    }
+                    msg = createMsg('user', step.content);
+                } else if (step.type === 'ocr') {
+                    msg = createOcrMsg(step.scanning, step.done);
+                } else {
+                    msg = createMsg('assistant', step.content);
+                }
+                chatList.appendChild(msg);
+                requestAnimationFrame(() => msg.classList.add('show'));
+                document.getElementById('phoneContent').scrollTop = document.getElementById('phoneContent').scrollHeight;
+                await new Promise(r => setTimeout(r, 1200));
+            }
+
+            voiceBtn.classList.remove('listening');
+            isVoiceRunning = false;
+        }
+
+        function createOcrMsg(scanning, done) {
+            const msg = document.createElement('div');
+            msg.className = 'chat-msg assistant';
+            const cls = scanning ? 'scanning' : (done ? 'done' : '');
+            const text = scanning ? '📷 识别中...' : (done ? '✅ 识别完成' : '');
+            
+            msg.innerHTML = `
+                <div class="assistant-dot">护</div>
+                <div>
+                    <div class="chat-bubble">
+                        <div class="ocr-card">
+                            <div class="ocr-img-area ${cls}">${text}</div>
+                            ${done ? '<div style="font-size:11px;margin-top:6px;color:var(--text-secondary);">📖 识别结果已显示在上方</div>' : ''}
+                        </div>
+                    </div>
+                </div>
+            `;
+            return msg;
+        }
+
+        function handleCameraBtn() {
+            if (currentPageName === 'home') {
+                quickAction('reading');
+                return;
+            }
+            showToast('📷 拍照识别已启动，请对准要识别的内容');
+            const chatList = document.getElementById('chatList');
+            if (chatList) {
+                const msg = createOcrMsg(true, false);
+                chatList.appendChild(msg);
+                requestAnimationFrame(() => msg.classList.add('show'));
+                setTimeout(() => {
+                    const doneMsg = createOcrMsg(false, true);
+                    chatList.appendChild(doneMsg);
+                    requestAnimationFrame(() => doneMsg.classList.add('show'));
+                    document.getElementById('phoneContent').scrollTop = document.getElementById('phoneContent').scrollHeight;
+                }, 2000);
+            }
+        }
+
+        function handleEmergency() {
+            document.getElementById('emergencyModal').classList.add('show');
+        }
+
+        function handleShake() {
+            document.getElementById('emergencyModal').classList.add('show');
+        }
+
+        function confirmMedication() {
+            showToast('✅ 已记录服药，祝您健康！');
+        }
+
+        function snoozeReminder() {
+            showToast('⏰ 15分钟后再次提醒');
+        }
+
+        function cancelEmergency() {
+            document.getElementById('emergencyModal').classList.remove('show');
+        }
+
+        function confirmEmergency() {
+            document.getElementById('emergencyModal').classList.remove('show');
+            showToast('🆘 已发送紧急呼叫，家属将尽快联系您');
+        }
+
+        // 紧急快捷呼叫
+        function handleQuickCall(number, label) {
+            if (number === 'contact') {
+                document.getElementById('emergencyText').innerHTML = '正在呼叫紧急联系人...<br><br>女儿：张女士 138****1234';
+                document.getElementById('emergencyModal').classList.add('show');
+            } else {
+                showToast(`📞 正在拨打 ${label} ${number}，请稍候...`);
+                // 模拟拨打效果
+                setTimeout(() => {
+                    showToast(`✅ ${label} ${number} 接通中，保持冷静`);
+                }, 1500);
+            }
+        }
+
+        function toggleReminder(el) {
+            el.classList.toggle('active');
+        }
+
+        function showModal(title, text) {
+            document.getElementById('modalTitle').textContent = title;
+            document.getElementById('modalText').innerHTML = text.replace(/\\n/g, '<br>');
+            document.getElementById('medModal').classList.add('show');
+        }
+
+        function handleModalAction(action) {
+            document.getElementById('medModal').classList.remove('show');
+            if (action === 'confirm') {
+                showToast('已记录，祝您健康！');
+            } else if (action === 'later') {
+                showToast('15分钟后提醒您');
+            }
+        }
+
+        function showToast(message) {
+            const toast = document.createElement('div');
+            toast.style.cssText = `
+                position: fixed;
+                top: 80px;
+                left: 50%;
+                transform: translateX(-50%);
+                background: var(--primary);
+                color: white;
+                padding: 12px 24px;
+                border-radius: 12px;
+                font-size: 14px;
+                font-weight: 500;
+                z-index: 1001;
+                animation: fadeIn 0.3s ease;
+            `;
+            toast.textContent = message;
+            document.body.appendChild(toast);
+            setTimeout(() => {
+                toast.style.opacity = '0';
+                toast.style.transition = 'opacity 0.3s';
+                setTimeout(() => toast.remove(), 300);
+            }, 2000);
+        }
+
+        document.getElementById('medModal').addEventListener('click', function(e) {
+            if (e.target === this) {
+                this.classList.remove('show');
+            }
+        });
+
+        document.getElementById('emergencyModal').addEventListener('click', function(e) {
+            if (e.target === this) {
+                this.classList.remove('show');
+            }
+        });
+
+        // ===== 主题切换 =====
+        let isDarkMode = false;
+
+        function toggleTheme() {
+            isDarkMode = !isDarkMode;
+            document.body.classList.toggle('dark-mode', isDarkMode);
+            const btn = document.getElementById('themeBtn');
+            btn.textContent = isDarkMode ? '️' : '🌙';
+            btn.classList.toggle('active', isDarkMode);
+            localStorage.setItem('yinling-theme', isDarkMode ? 'dark' : 'light');
+        }
+
+        // ===== 字体大小调整 =====
+        const fontSizes = ['small', 'medium', 'large', 'xlarge'];
+        let currentFontSize = 'medium';
+
+        function setFontSize(size) {
+            currentFontSize = size;
+            document.body.classList.remove('font-small', 'font-medium', 'font-large', 'font-xlarge');
+            document.body.classList.add('font-' + size);
+
+            // Update active button
+            const btns = document.querySelectorAll('.font-btn');
+            btns.forEach(btn => btn.classList.remove('active'));
+            const idx = fontSizes.indexOf(size);
+            if (idx >= 0 && btns[idx]) btns[idx].classList.add('active');
+
+            localStorage.setItem('yinling-fontsize', size);
+        }
+
+        // ===== 视频模态框 =====
+        function openVideoModal() {
+            const modal = document.getElementById('videoModal');
+            modal.classList.add('show');
+        }
+
+        function closeVideoModal() {
+            const modal = document.getElementById('videoModal');
+            const video = document.getElementById('tutorialVideo');
+            video.pause();
+            modal.classList.remove('show');
+        }
+
+        // 点击遮罩关闭视频
+        document.getElementById('videoModal').addEventListener('click', function(e) {
+            if (e.target === this) {
+                closeVideoModal();
+            }
+        });
+
+        // ESC 关闭视频
+        document.addEventListener('keydown', function(e) {
+            if (e.key === 'Escape') {
+                const modal = document.getElementById('videoModal');
+                if (modal.classList.contains('show')) {
+                    closeVideoModal();
+                }
+            }
+        });
+
+        // ===== 加载保存的设置 =====
+        (function loadSettings() {
+            // 加载主题
+            const savedTheme = localStorage.getItem('yinling-theme');
+            if (savedTheme === 'dark') {
+                isDarkMode = true;
+                document.body.classList.add('dark-mode');
+                document.getElementById('themeBtn').textContent = '☀️';
+                document.getElementById('themeBtn').classList.add('active');
+            }
+
+            // 加载字体大小
+            const savedFontSize = localStorage.getItem('yinling-fontsize');
+            if (savedFontSize && fontSizes.includes(savedFontSize)) {
+                setFontSize(savedFontSize);
+            }
+        })();
+
+        updatePage();
+    </script>
+</body>
+</html>
